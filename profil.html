@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="#080e1d" name="theme-color"/>
+        <meta content="noindex" name="robots"/>
+        <title>Můj profil | ANTIRŌS</title>
+        <link href="favicon.svg" rel="icon"/>
+        <link href="account.css?v=2" rel="stylesheet"/>
+        <script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script defer="" src="supabase-config.js"></script>
+        <script defer="" src="ayru-identity.js"></script>
+        <script defer="" src="progress.js?v=2"></script>
+        <script defer="" src="auth.js"></script>
+        <script defer src="favorites.js?v=1"></script>
+    </head>
+    <body class="account" data-page="profile">
+        <header class="account-header"><a class="account-brand" href="index.html">✧ ANTIRŌS</a><nav aria-label="Navigace" class="account-nav"><a href="index.html">Domů</a><a href="atlas.html">Atlas</a><a href="kmenovy-test.html">Kmenový test</a></nav>
+        </header>
+        <main class="account-main">
+            <p id="loading" role="status">Načítání profilu…</p>
+            <div hidden="" id="profile-content">
+                <section class="account-panel profile-hero">
+                    <div>
+                        <p class="kicker">Můj účet</p>
+                        <h1 id="profile-name">Můj profil</h1>
+                        <p class="muted email-value" id="profile-email"></p>
+                    </div><button id="logout" type="button">Odhlásit se</button></section>
+                <div class="profile-grid">
+                    <section class="account-panel">
+                        <h2>Moje identita</h2>
+                        <form id="profile-form"><label for="username">Přezdívka</label><input autocomplete="nickname" id="username" maxlength="32" minlength="3" placeholder="Tvoje přezdívka" required="" type="text"/><button class="primary" id="save-profile" type="submit">Uložit profil</button></form>
+                    </section>
+                    <section class="account-panel" id="ayru-panel">
+                        <p class="kicker">Moje příslušnost · Ayru</p>
+                        <div id="ayru-empty">
+                            <h2>Najdi svůj kmen</h2>
+                            <p class="muted">Poznej svůj biom a kmen v osobnostním testu.</p><a class="action primary" href="kmenovy-test.html">Spustit kmenový test ✧</a></div>
+                        <div hidden="" id="ayru-saved"><img alt="" class="ayru-art" id="ayru-art"/><h2 id="ayru-tribe"></h2>
+                            <p class="muted" id="ayru-biome"></p>
+                            <div class="profile-actions"><a class="action primary" id="ayru-tribe-link">Můj kmen</a><a class="action" id="ayru-biome-link">Můj biom</a><a class="action" href="kmenovy-test.html">Zopakovat test</a></div>
+                        </div>
+                        <p class="muted" hidden="" id="ayru-load-error">Příslušnost se nepodařilo načíst. Zkus obnovit stránku.</p>
+                    </section>
+                </div>
+                <section aria-labelledby="progress-title" class="account-panel progress-panel">
+                    <p class="kicker">Cesta Antirōsem</p>
+                    <h2 id="progress-title">Achievementy a zkušenosti</h2>
+                    <p class="muted" id="progress-status" role="status">Načítání úspěchů…</p>
+                    <div hidden="" id="progress-content">
+                        <div class="progress-stats">
+                            <div><span class="muted">Úroveň</span><strong id="progress-level">1</strong><small class="muted" id="progress-rank"></small></div>
+                            <div><span class="muted">Celkové XP</span><strong id="progress-xp">0</strong></div>
+                            <div><span class="muted">Úspěchy</span><strong id="progress-earned">0 / 13</strong></div>
+                        </div><label for="progress-bar">Postup k další úrovni <span id="progress-next"></span></label><progress id="progress-bar" max="100" value="0"></progress><section aria-labelledby="daily-title" class="daily-challenge">
+                            <p class="kicker">Znalostní zkouška</p>
+                            <h3 id="daily-title">Paměť kmenů</h3>
+                            <p class="muted">Přiřaď 12 kmenů k jejich biomům. Všechny odpovědi musí být správné: +100 XP za dokonalou zkoušku. Jeden pokus denně; dny nemusí následovat po sobě.</p>
+                            <p class="muted" id="daily-count"></p>
+                            <p aria-live="polite" id="daily-status" role="status"></p><button id="daily-start" type="button">Spustit denní zkoušku</button><form hidden="" id="daily-form">
+                                <div class="daily-questions" id="daily-questions"></div><button class="primary" id="daily-submit" type="submit">Odevzdat odpovědi</button></form>
+                        </section>
+                        <div class="achievement-controls"><label for="achievement-filter">Zobrazit úspěchy</label><select id="achievement-filter"><option value="all">Všechny</option><option value="earned">Získané</option><option value="unearned">Nezískané</option></select></div>
+                        <div class="achievement-list" id="achievement-list"></div>
+                    </div><button hidden="" id="progress-retry" type="button">Zkusit znovu</button></section>
+            </div>
+            <p aria-live="polite" class="message" hidden="" id="message" role="status"></p>
+            <p><a hidden="" href="ucet.html" id="return-login">Zpět k přihlášení</a></p>
+        </main>
+        <footer class="account-footer">© 2026 Antirōs · Svět pod dvěma slunci</footer>
+        <noscript>Pro přihlášení je potřeba povolit JavaScript.</noscript>
+    </body>
+</html>

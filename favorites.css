@@ -1,0 +1,141 @@
+.ant-fav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    max-width: 100%;
+    margin: .5rem 0;
+    padding: .48rem .8rem;
+    border: 1px solid #d6ba8b80;
+    border-radius: .65rem;
+    background: #111b2b;
+    color: #f3ddbd;
+    font: inherit;
+    font-size: .88rem;
+    line-height: 1.35;
+    cursor: pointer;
+    vertical-align: middle;
+    white-space: normal
+}
+.ant-fav-button.compact {
+    font-size: 1.28rem;
+    min-width: 42px;
+    min-height: 42px;
+    margin: .2rem .4rem;
+    padding: .25rem .55rem;
+    flex-shrink: 0
+}
+.ant-fav-button[aria-pressed=true] {
+    color: #ffb1c0;
+    border-color: #eaa0ad;
+    background: #412237
+}
+.ant-fav-button:hover {
+    border-color: #f3ddbd
+}
+.ant-fav-button:focus-visible {
+    outline: 2px solid #8edfd4;
+    outline-offset: 3px
+}
+.ant-fav-button:disabled {
+    opacity: .55;
+    cursor: wait
+}
+.ant-fav-toast {
+    position: fixed;
+    left: 50%;
+    bottom: clamp(1rem,5vh,3rem);
+    transform: translateX(-50%);
+    z-index: 10000;
+    max-width: calc(100vw - 2rem);
+    width: max-content;
+    padding: .85rem 1.15rem;
+    border: 1px solid #d6ba8b99;
+    border-radius: .8rem;
+    background: #111b2b;
+    color: #fff4e5;
+    box-shadow: 0 12px 40px #0008;
+    font: .95rem/1.5 system-ui,sans-serif
+}
+.ant-fav-toast a {
+    color: #8edfd4;
+    text-decoration: underline
+}
+.ant-fav-toast[hidden] {
+    display: none!important
+}
+.ant-fav-panel {
+    margin-top: 1.25rem;
+    scroll-margin-top: 100px
+}
+.ant-fav-count {
+    color: #e5c48d;
+    font-weight: 600
+}
+.ant-fav-controls {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .8rem;
+    margin: 1rem 0
+}
+.ant-fav-controls label {
+    display: grid;
+    gap: .35rem
+}
+.ant-fav-controls input,.ant-fav-controls select {
+    width: 100%;
+    min-width: 0;
+    background: #0b1524;
+    color: #f4f0e9;
+    border: 1px solid #ffffff36;
+    border-radius: .5rem;
+    padding: .55rem;
+    font: inherit
+}
+.ant-fav-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .65rem
+}
+.ant-fav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    background: #ffffff06;
+    border: 1px solid #ffffff24;
+    border-radius: .7rem;
+    padding: .6rem .8rem;
+    min-width: 0
+}
+.ant-fav-row>div {
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+.ant-fav-row a {
+    color: #f3ddbd;
+    font-weight: 600;
+    text-decoration: none
+}
+.ant-fav-row a:hover {
+    text-decoration: underline
+}
+.ant-fav-row small {
+    display: block;
+    color: #b5c2cb
+}
+.shop-product-bottom:has(.ant-fav-button) {
+    flex-wrap: wrap
+}
+.word-row .ant-fav-button {
+    margin-left: .5rem
+}
+@media(max-width:600px) {
+    .ant-fav-controls,.ant-fav-list {
+        grid-template-columns: 1fr
+    }
+    .word-row .ant-fav-button {
+        min-width: 36px;
+        margin-left: .1rem
+    }
+}

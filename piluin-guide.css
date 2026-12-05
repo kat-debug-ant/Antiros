@@ -1,0 +1,383 @@
+/* Piluin – pomocník Antirōsu. Izolované styly, žádné změny zbytku webu. */
+.piluin-widget {
+    position: fixed;
+    z-index: 45;
+    right: clamp(12px,2.4vw,36px);
+    bottom: clamp(12px,2.4vw,30px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    max-width: calc(100vw - 24px);
+    font: 14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;
+    color: #eaf3ea
+}
+.piluin-widget [hidden] {
+    display: none!important
+}
+.piluin-widget button,.piluin-widget input {
+    font: inherit
+}
+.piluin-widget button:focus-visible,.piluin-widget a:focus-visible,.piluin-widget input:focus-visible {
+    outline: 2px solid #8cebc4;
+    outline-offset: 3px
+}
+.piluin-launch {
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    color: #eaf2dd;
+    filter: drop-shadow(0 6px 12px #020a10bb);
+    isolation: isolate
+}
+.piluin-launch:before {
+    content: "";
+    position: absolute;
+    inset: 14% 0 15%;
+    z-index: -1;
+    background: radial-gradient(ellipse,#d9ba4f44 0%,#69d3a433 28%,transparent 72%);
+    border-radius: 50%;
+    filter: blur(11px)
+}
+.piluin-launch img {
+    width: clamp(84px,9vw,124px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 7px #cba44666);
+    transform-origin: 50% 90%;
+    animation: piluin-breathe 4s ease-in-out infinite
+}
+.piluin-launch:hover img {
+    animation: piluin-wave .75s ease-in-out
+}
+.piluin-launch-label {
+    color: #f3e5b7;
+    background: linear-gradient(140deg,#1d3836,#0b202b);
+    border: 1px solid #d6bd8366;
+    border-radius: 999px;
+    font-size: .73rem;
+    font-weight: 650;
+    padding: 5px 12px;
+    box-shadow: 0 6px 16px #0006;
+    white-space: nowrap;
+    position: relative;
+    margin-top: -3px
+}
+.piluin-prompt {
+    position: absolute;
+    bottom: calc(100% - 14px);
+    right: 100%;
+    margin-right: 0;
+    width: max-content;
+    max-width: 190px;
+    background: #102d32f5;
+    color: #e4eedc;
+    border: 1px solid #adce9780;
+    border-radius: 14px 14px 2px 14px;
+    padding: 10px 12px;
+    font-size: .77rem;
+    box-shadow: 0 8px 22px #0007;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    animation: piluin-hint 5s 1.5s ease both
+}
+.piluin-launch[aria-expanded=true] .piluin-prompt {
+    display: none
+}
+@keyframes piluin-hint {
+    0%,100% {
+        opacity: 0;
+        transform: translateY(5px)
+    }
+    10%,85% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+@keyframes piluin-breathe {
+    50% {
+        transform: translateY(-5px) rotate(1deg)
+    }
+}
+@keyframes piluin-wave {
+    25% {
+        transform: rotate(-6deg) translateY(-6px)
+    }
+    70% {
+        transform: rotate(5deg) translateY(-3px)
+    }
+}
+.piluin-panel {
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    height: min(550px,calc(100dvh - 170px));
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(150deg,#173b3d,#0c202a 44%,#0a1927);
+    border: 1px solid #b1dbad65;
+    border-radius: 23px;
+    box-shadow: 0 20px 70px #0009,0 0 22px #72ad8120;
+    overflow: hidden;
+    animation: piluin-panel-in .2s ease-out
+}
+@keyframes piluin-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+    }
+}
+.piluin-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #d1e4c32b;
+    background: radial-gradient(ellipse at 2% 5%,#528e6944,transparent 58%);
+    flex-shrink: 0
+}
+.piluin-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle,#416c5055,#122d3590);
+    border: 1px solid #c1e1a44a;
+    padding: 3px;
+    object-fit: contain
+}
+.piluin-heading {
+    min-width: 0;
+    flex: 1
+}
+.piluin-heading strong {
+    font: 1.55rem/1.1 Georgia,serif;
+    color: #f2d89e;
+    display: block;
+    margin-bottom: 4px
+}
+.piluin-heading small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #b9d1c5;
+    font-size: .68rem
+}
+.piluin-online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a6eab7;
+    box-shadow: 0 0 8px #8fdda6
+}
+.piluin-close {
+    border: 1px solid #d3efce33;
+    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: #0a1e2b;
+    color: #e7f2e4;
+    cursor: pointer;
+    font-size: 1.2rem!important;
+    line-height: 1
+}
+.piluin-close:hover {
+    background: #234e49
+}
+.piluin-chat {
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    padding: 16px;
+    scrollbar-color: #456c60 transparent
+}
+.piluin-message {
+    align-self: flex-start;
+    border-radius: 3px 14px 14px 14px;
+    background: #25403e;
+    border: 1px solid #d0e4b326;
+    color: #f1f3eb;
+    padding: 10px 12px;
+    max-width: 94%;
+    font-size: .84rem;
+    line-height: 1.52;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap
+}
+.piluin-message.user {
+    align-self: flex-end;
+    background: #425446;
+    border-color: #bad8a92e;
+    border-radius: 14px 3px 14px 14px;
+    color: #f6f7ee
+}
+.piluin-quick {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 7px;
+    align-self: stretch
+}
+.piluin-action {
+    display: block;
+    text-align: left;
+    border: 1px solid #a9d8b04a;
+    background: #132b34;
+    color: #d4ead4;
+    border-radius: 10px;
+    line-height: 1.25!important;
+    padding: 9px 10px;
+    cursor: pointer;
+    font-size: .76rem!important;
+    overflow-wrap: anywhere
+}
+.piluin-action:hover {
+    border-color: #c3dfab;
+    background: #285043;
+    color: #fff
+}
+.piluin-action:active {
+    transform: scale(.97)
+}
+.piluin-product-list {
+    display: grid;
+    gap: 6px;
+    width: 100%
+}
+.piluin-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.3!important;
+    font-size: .77rem!important;
+    border: 1px solid #ccebc142;
+    background: #122d33;
+    padding: 10px;
+    border-radius: 10px;
+    color: #e7f2e4;
+    text-align: left;
+    cursor: pointer
+}
+.piluin-product span:last-child {
+    color: #f2d89f;
+    font-weight: 700;
+    white-space: nowrap
+}
+.piluin-product:hover {
+    background: #244942;
+    border-color: #cae3b2
+}
+.piluin-form-wrap {
+    padding: 10px 12px 12px;
+    border-top: 1px solid #d1e4c32b;
+    background: #0b1d29;
+    flex-shrink: 0
+}
+.piluin-form {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+.piluin-input {
+    min-width: 0;
+    width: 100%;
+    background: #19333b;
+    border: 1px solid #96cba44c;
+    color: #f0f3e9;
+    border-radius: 13px;
+    padding: 11px 12px;
+    line-height: 1.2!important;
+    font-size: .83rem!important
+}
+.piluin-input::placeholder {
+    color: #a7bdb5
+}
+.piluin-send {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e8dda66e;
+    border-radius: 12px;
+    flex-shrink: 0;
+    background: linear-gradient(125deg,#dfd2a0,#a8cc94);
+    color: #163026;
+    font-size: 1.2rem!important;
+    font-weight: 700!important;
+    cursor: pointer
+}
+.piluin-send:disabled {
+    opacity: .5;
+    cursor: default
+}
+.piluin-disclaimer {
+    margin: 6px 3px 0!important;
+    font-size: .62rem;
+    color: #97b1a7;
+    text-align: center;
+    line-height: 1.3
+}
+@media(max-width:520px) {
+    .piluin-widget {
+        right: 10px;
+        bottom: 10px;
+        gap: 8px
+    }
+    .piluin-launch img {
+        width: 84px
+    }
+    .piluin-launch-label {
+        font-size: .65rem;
+        padding: 4px 9px
+    }
+    .piluin-panel {
+        width: calc(100vw - 20px);
+        height: min(545px,calc(100dvh - 130px));
+        border-radius: 18px
+    }
+    .piluin-prompt {
+        max-width: 155px;
+        font-size: .68rem
+    }
+    .piluin-head {
+        padding: 9px 12px
+    }
+    .piluin-chat {
+        padding: 12px
+    }
+}
+@media(max-height:520px) {
+    .piluin-widget {
+        right: 8px;
+        bottom: 8px
+    }
+    .piluin-panel {
+        position: fixed;
+        inset: 8px 8px 8px auto;
+        height: auto;
+        min-height: 0
+    }
+    .piluin-launch[aria-expanded=true] {
+        visibility: hidden
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .piluin-widget,.piluin-widget * {
+        animation: none!important;
+        transition: none!important
+    }
+}

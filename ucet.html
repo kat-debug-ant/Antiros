@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#080e1d">
+        <meta name="robots" content="noindex">
+        <title>Můj účet | ANTIRŌS</title>
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="account.css">
+        <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script defer src="supabase-config.js"></script>
+        <script defer src="auth.js"></script>
+    </head>
+    <body class="account" data-page="auth">
+        <header class="account-header"><a class="account-brand" href="index.html">✧ ANTIRŌS</a><nav class="account-nav" aria-label="Navigace"><a href="index.html">Domů</a><a href="atlas.html">Atlas</a><a href="kmenovy-test.html">Kmenový test</a></nav>
+        </header>
+        <main class="account-main account-layout">
+            <section class="account-intro">
+                <p class="kicker">Tvoje cesta začíná zde</p>
+                <h1>Vítej na Antirōsu.</h1>
+                <p>Objev svůj kmen a vydej se za poznáním světa pod dvěma slunci.</p>
+            </section>
+            <section class="account-panel">
+                <p id="loading" role="status">Načítání účtu…</p>
+                <div id="auth-content" hidden>
+                    <div class="account-tabs" id="tabs"><button type="button" data-mode="login" aria-pressed="true">Přihlášení</button><button type="button" data-mode="register" aria-pressed="false">Registrace</button></div>
+                    <h2 id="form-title">Přihlášení</h2>
+                    <form id="auth-form">
+                        <div id="email-field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
+                        <div id="password-field"><label for="password">Heslo</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></div>
+                        <div id="confirm-field" hidden><label for="confirm-password">Heslo znovu</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"></div>
+                        <p class="muted" id="register-note" hidden>Pro registraci použij alespoň 8 znaků. Účet ověříš prostřednictvím e-mailu.</p><button class="primary" id="submit-auth" type="submit">Přihlásit se</button></form><button class="text-button" id="forgot" type="button">Zapomenuté heslo?</button><button class="text-button" id="back-login" type="button" hidden>Zpět k přihlášení</button></div>
+                <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+            </section>
+        </main>
+        <footer class="account-footer">© 2026 Antirōs · Svět pod dvěma slunci</footer>
+        <noscript>Pro přihlášení je potřeba povolit JavaScript.</noscript>
+    </body>
+</html>

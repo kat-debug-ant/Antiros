@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="#080e1d" name="theme-color"/>
+        <meta content="Fauna a flóra Antirōsu včetně Piluina" name="description"/>
+        <title>Bestiář Antirōsu | ANTIRŌS</title>
+        <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+        <link href="site-v3.css" rel="stylesheet"/>
+    </head>
+    <body><a class="skip" href="#main">Přeskočit na obsah</a><header class="site-head">
+            <div class="site-bar"><a aria-label="Antirōs – domovská stránka" class="site-logo" href="index.html"><span class="logo-sigil">✧</span><span>ANTIRŌS<small>Svět pod dvěma slunci</small></span></a><button aria-controls="siteNav" aria-expanded="false" class="nav-switch" id="navSwitch" type="button">☰ <span>Menu</span></button><nav aria-label="Hlavní navigace" id="siteNav"><a href="index.html">Domů</a><a href="vesmir.html">Vesmír</a><a href="atlas.html">Atlas</a><a href="biomy-index.html">Biomy</a><a href="ayru.html">Ayru</a><a aria-current="page" href="bestiar.html">Bestiář</a><a href="nyvare.html">Nyvarë</a><a href="kalendar.html">Kalendář</a><a href="kmenovy-test.html">Kmenový test</a><a href="eshop.html">E-shop</a></nav>
+            </div>
+        </header>
+        <main id="main">
+            <section class="page-hero">
+                <div class="wrap hero-flex">
+                    <div class="hero-words">
+                        <p class="eyebrow">Encyklopedie · fauna a flóra</p>
+                        <h1>Živoucí bestiář</h1>
+                        <p class="lead">Každá bytost má svůj příběh. Objev tvory Antirōsu.</p><span class="small-label">✦ Průvodce světem</span></div>
+                    <div class="hero-art"><img alt="Ilustrace krajiny Antirōsu" fetchpriority="high" src="sivrua.webp"/></div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2>Fauna Antirōsu</h2>
+                    </div>
+                    <div class="tool-row">
+                        <div><label class="field-label" for="bestSearch">Vyhledat tvora</label><input class="field" id="bestSearch" placeholder="Piluin, Luravai…" type="search"/></div>
+                    </div>
+                    <div class="grid two" id="creatureGrid">
+                        <article class="panel creature-entry" data-group="canon" data-search="piluin şivrűa">
+                            <div class="eyebrow">✦ · Posvátný tvor</div>
+                            <h3>Piluin</h3>
+                            <p>Modrozelená srst a listy, dvě tykadla se zářivými kuličkami, špičatá ouška. Nemá ocas.</p><span class="fine">Výskyt: Şivrűa</span></article>
+                    </div>
+                    <p class="blank hidden" id="bestEmpty">Žádný tvor nenalezen.</p>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="wrap foot-content">
+                <div><b>✧ ANTIRŌS</b><p>Autorský fantasy svět. Vstupem začíná objevování.</p>
+                </div>
+                <div><a href="atlas.html">Atlas</a><a href="nyvare.html">Nyvarë</a><a href="kalendar.html">Kalendář</a><a href="kmenovy-test.html">Kmenový test</a></div><small>© 2026 Antirōs · Autorský fantasy svět</small></div>
+        </footer>
+        <script defer="" src="site-v3.js"></script>
+        <script defer="" src="bestiary.js"></script>
+    </body>
+</html>

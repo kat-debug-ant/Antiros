@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="#080e1d" name="theme-color"/>
+        <meta content="Interaktivní kalendář Antirōsu: 480 místních dní, 36 pozemských hodin na den" name="description"/>
+        <title>Kalendář Antirōsu | ANTIRŌS</title>
+        <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+        <link href="site-v3.css" rel="stylesheet"/>
+    </head>
+    <body><a class="skip" href="#main">Přeskočit na obsah</a><header class="site-head">
+            <div class="site-bar"><a aria-label="Antirōs – domovská stránka" class="site-logo" href="index.html"><span class="logo-sigil">✧</span><span>ANTIRŌS<small>Svět pod dvěma slunci</small></span></a><button aria-controls="siteNav" aria-expanded="false" class="nav-switch" id="navSwitch" type="button">☰ <span>Menu</span></button><nav aria-label="Hlavní navigace" id="siteNav"><a href="index.html">Domů</a><a href="vesmir.html">Vesmír</a><a href="atlas.html">Atlas</a><a href="biomy-index.html">Biomy</a><a href="ayru.html">Ayru</a><a href="bestiar.html">Bestiář</a><a href="nyvare.html">Nyvarë</a><a aria-current="page" href="kalendar.html">Kalendář</a><a href="kmenovy-test.html">Kmenový test</a><a href="eshop.html">E-shop</a></nav>
+            </div>
+        </header>
+        <main id="main">
+            <section class="page-hero">
+                <div class="wrap hero-flex">
+                    <div class="hero-words">
+                        <p class="eyebrow">Čas / kalendář</p>
+                        <h1>Kalendář Antirōsu</h1>
+                        <p class="lead">Jeden místní den trvá 36 pozemských hodin. Rok má 480 místních dnů.</p><span class="small-label">✦ Průvodce světem</span></div>
+                    <div class="hero-art">
+                        <div class="hero-glyph">✧</div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="wrap">
+                    <div class="grid">
+                        <article class="panel">
+                            <p class="eyebrow">Délka dne</p>
+                            <h2>36 h</h2>
+                            <p>Pozemských hodin</p>
+                        </article>
+                        <article class="panel">
+                            <p class="eyebrow">Délka roku</p>
+                            <h2>480</h2>
+                            <p>Místních dnů</p>
+                        </article>
+                        <article class="panel">
+                            <p class="eyebrow">Pozemský přepočet</p>
+                            <h2>720</h2>
+                            <p>Pozemských dnů za rok</p>
+                        </article>
+                    </div>
+                    <article class="panel mt">
+                        <h2>Prozkoumej čas Antirōsu</h2><label class="field-label" for="dayInput">Místní den v roce (1–480)</label><input class="field" id="dayInput" max="480" min="1" type="number" value="1"/><input aria-label="Místní den v roce" id="dayRange" max="480" min="1" type="range" value="1"/><div aria-live="polite" id="calendarResult"></div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="wrap foot-content">
+                <div><b>✧ ANTIRŌS</b><p>Autorský fantasy svět. Vstupem začíná objevování.</p>
+                </div>
+                <div><a href="atlas.html">Atlas</a><a href="nyvare.html">Nyvarë</a><a href="kalendar.html">Kalendář</a><a href="kmenovy-test.html">Kmenový test</a></div><small>© 2026 Antirōs · Autorský fantasy svět</small></div>
+        </footer>
+        <script defer="" src="site-v3.js"></script>
+        <script defer="" src="calendar.js"></script>
+    </body>
+</html>
