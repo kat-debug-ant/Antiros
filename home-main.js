@@ -541,6 +541,8 @@
         selectedBiome = index;
         const b = loreBiomes[index];
 
+        if (!document.getElementById('mapNum')) return;
+
         document.getElementById('mapNum').textContent = `BIOM ${String(index + 1).padStart(2, '0')} / 12`;
 
         document.getElementById('mapName').textContent = b.name;
@@ -572,7 +574,7 @@
 
     document.querySelectorAll('.biome-card').forEach(btn => btn.addEventListener('click', () => openLore('biom', loreBiomes[Number(btn.dataset.biome)].name)));
 
-    document.getElementById('openBiomeDetail').addEventListener('click', () => openLore('biom', loreBiomes[selectedBiome].name));
+    document.getElementById('openBiomeDetail')?.addEventListener('click', () => openLore('biom', loreBiomes[selectedBiome].name));
 
     chooseBiome(0);
     // Render and filter 36 canonical tribe names.
