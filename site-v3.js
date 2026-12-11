@@ -26,3 +26,9 @@
     s.defer = true;
     document.head.append(s);
 })();
+
+;(() => {
+    const s = document.createElement('script');
+    s.src = 'ant-background-v2.js?v=2';
+    document.head.appendChild(s);
+})();
