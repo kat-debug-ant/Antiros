@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const records = [
+["Kariéra","projekt.html#kariera","Práce spolupráce"],["Novinky","projekt.html#novinky","Vývojový deník"],["Roadmapa","projekt.html#roadmapa","Plány"],["Podpora","podpora.html","FAQ Kontakt Nahlásit chybu"],["Právní informace","informace.html","Autorská práva Ochrana osobních údajů"],["Katalog 2027","eshop.html#rocni-katalog","Novinky produkty"],
   ["O autorce","autorka.html","Pseudonym, příběh, vize, sociální sítě"],
   [
     "Domů",

@@ -8,14 +8,15 @@
         <title>Fantasy e-shop | ANTIRŌS</title>
         <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
         <link href="site-v3.css" rel="stylesheet"/>
-        <link href="eshop.css" rel="stylesheet"/>
-        <link href="piluin-guide.css" rel="stylesheet"/>
+        <link href="eshop.css?v=wide1" rel="stylesheet"/>
+        <link href="piluin-guide.css?v=wide1" rel="stylesheet"/>
     <link rel="stylesheet" href="navigation.css?v=author1">
-<script defer src="language.js?v=footer2"></script>
-<script defer src="navigation.js?v=author1"></script>
-<link rel="stylesheet" href="footer.css?v=2">
+<script defer src="language.js?v=wide1"></script>
+<script defer src="navigation.js?v=wide1"></script>
+<link rel="stylesheet" href="footer.css?v=3">
 <script defer src="author-config.js?v=3"></script>
 <script defer src="footer.js?v=1"></script>
+<link rel="stylesheet" href="accessibility.css?v=1">
 </head>
     <body id="top" class="shop-page"><a class="skip" href="#main">Přeskočit na obsah</a><header class="ant-nav">
  <div class="ant-nav__bar">
@@ -31,33 +32,22 @@
  </div>
 </header>
         <main id="main">
-            <section class="shop-hero">
-                <div class="wrap shop-hero-inner">
-                    <div class="shop-hero-copy">
-                        <p class="eyebrow">ANTIRŌS / OBCHOD MEZI SVĚTY</p>
-<span class="shop-kicker"><span class="dot"></span> KATALOG V PŘÍPRAVĚ</span>
-<h1>Poklady <em>Antirōsu</em></h1>
-                        <p class="lead">Přenes si kousek světa pod dvěma slunci do svého života. Od prvních digitálních kolekcí až po sběratelské artefakty všech dvanácti biomů.</p>
-                        <div class="button-row"><a class="btn" href="#katalog">Objev katalog <span aria-hidden="true">↓</span></a><button class="btn alt" id="heroJanuary" type="button">Lednová kolekce 2027</button></div>
-                        <div class="shop-stats"><span><strong id="heroProductCount">233</strong>plánovaných položek</span><span><strong>18</strong>kategorií</span><span><strong>36</strong>kmenů</span></div>
-                    </div>
-                    <div aria-hidden="true" class="shop-hero-art">
-                        <div class="shop-orbit orbit-1"></div>
-                        <div class="shop-orbit orbit-2"></div>
-                        <div class="shop-orbit orbit-3"></div><span class="shop-hero-sigil">✧</span><span class="hero-art-caption">K A T A L O G   /   0 0 1</span></div>
-                </div>
-            </section>
-            <section aria-label="Stav obchodu" class="wrap shop-notice">
+            <section class="shop-hero annual-hero"><div class="wrap annual-hero-grid"><div>
+<h1>Obchod Antirōsu</h1><p class="lead">Objev připravované kolekce, digitální poklady a nápady pro fanoušky.</p><div class="button-row"><a class="btn" href="#rocni-katalog">Roční katalog</a><button type="button" class="btn alt" id="heroJanuary">Lednová kolekce 2027</button></div><p class="annual-stat"><strong id="heroProductCount">233</strong> plánovaných položek</p></div><img src="piluin-guide.webp" alt="Piluin"></div></section>
+<section aria-label="Stav obchodu" class="wrap shop-notice">
 <span aria-hidden="true" class="notice-symbol">✦</span><div><strong>Obchod zatím nepřijímá objednávky.</strong><p>Prohlédni si katalog. Objednávky ani platby nejsou dostupné. Uvedené ceny jsou orientační.</p>
                 </div>
             </section>
-            <section aria-labelledby="collectionsTitle" class="wrap shop-collections">
+            <section id="rocni-katalog" class="wrap annual-catalog"><div class="annual-title"><div><h2>Roční katalog</h2><p>Novinky a navržený tematický výběr podle roku. Nejde o potvrzené termíny, prodej ani žebříček oblíbenosti.</p></div><label>Rok katalogu<select id="annualYear" class="field"><option value="2027">2027</option><option value="2028">2028</option></select></label></div>
+<div id="annual2027"><div class="annual-group-head"><h3>Plán na leden 2027</h3><button class="btn alt" type="button" data-catalog-view="jan">Všechny lednové produkty</button></div><div class="annual-grid" id="annualNew"></div>
+<div class="annual-group-head"><div><h3>IN 2027 – navržené tipy</h3><p>Tipy na tematické produkty pro budoucí kolekce. Termín výroby není potvrzen.</p></div><button class="btn alt" type="button" data-catalog-view="featured">Zobrazit výběr</button></div><div id="annualFeatured" class="annual-grid"></div></div>
+<div id="annualEmpty" hidden class="blank">Katalog pro tento rok zatím nebyl zveřejněn.</div></section><section aria-labelledby="collectionsTitle" class="wrap shop-collections">
                 <div class="shop-heading">
                     <div>
                         <p class="eyebrow">KOLEKCE</p>
-                        <h2 id="collectionsTitle">Vyber si svůj svět</h2>
+                        <h2 id="collectionsTitle">Tematické kolekce</h2>
                     </div><a class="text-link" href="#biom-kolekce">Všech 12 biomů ↓</a></div>
-                <div class="collection-feature-grid">
+                <details class="collection-disclosure"><summary>Rozbalit kolekce Piluina, Ayru a biomů</summary><div class="collection-feature-grid">
 <button class="collection-feature collection-piluin" data-collection="Piluin" type="button"><span class="collection-badge">MASKOT</span><span aria-hidden="true" class="collection-art" id="piluinCollectionArt">❋</span><span class="collection-content"><strong>Piluin</strong><small>Malý společník velkého světa</small><span class="text-link">Objevit kolekci →</span></span></button>
 <button class="collection-feature collection-january" id="cardJanuary" type="button"><span class="collection-badge">PRVNÍ PLÁNOVANÁ EDICE</span><span aria-hidden="true" class="collection-art january-art">✧</span><span class="collection-content"><strong>Leden 2027</strong><small>První digitální produkty</small><span class="text-link">Prohlédnout kolekce →</span></span></button>
 <button class="collection-feature collection-ayru" data-collection="Ayru" type="button"><span class="collection-badge">36 KMENŮ</span><span aria-hidden="true" class="collection-art january-art">◈</span><span class="collection-content"><strong>Ayru</strong><small>Pouta, symboly a kmenové motivy</small><span class="text-link">Objevit kolekci →</span></span></button>
@@ -66,25 +56,21 @@
                     <h3>Biomové kolekce</h3>
                     <div class="biome-collections" id="biomeCollections"></div>
                 </div>
-            </section>
-            <section class="wrap shop-catalog section-anchor" id="katalog">
+            </details></section>
+<section class="wrap shop-catalog section-anchor" id="katalog">
                 <div class="shop-heading">
                     <div>
                         <p class="eyebrow">VŠECHNY POKLADY</p>
                         <h2>Produktový katalog</h2>
                     </div><button class="btn shop-cart-btn" id="openShopCart" type="button"><span aria-hidden="true">▱</span> Ukázkový košík <span class="cart-number" id="shopCartCount">0</span></button></div>
                 <div class="catalog-layout">
-                    <aside aria-label="Kategorie produktů" class="catalog-sidebar">
-                        <h3>Kategorie</h3>
-                        <div class="category-list" id="categoryList"></div>
-                        <div class="sidebar-note">Orientační ceny · prodej není otevřen.</div>
-                    </aside>
+                    
                     <div class="catalog-main">
-                        <div class="catalog-controls">
+                        <div class="catalog-controls"><div><label class="field-label" for="categoryList">Kategorie</label><select class="field" id="categoryList"></select></div>
                             <div class="search-wrap"><label class="field-label" for="shopSearch">Vyhledávání</label><input class="field" id="shopSearch" placeholder="Hledat produkt, biom nebo kmen…" type="search"/></div>
                             <div><label class="field-label" for="collectionFilter">Kolekce / motiv</label><select class="field" id="collectionFilter"><option value="all">Všechny kolekce</option></select></div>
                             <div><label class="field-label" for="sortShop">Řazení</label><select class="field" id="sortShop"><option value="default">Doporučené</option><option value="low">Cena od nejnižší</option><option value="high">Cena od nejvyšší</option><option value="az">Název A–Z</option></select></div>
-                            <div><label class="field-label" for="launchFilter">Dostupnost</label><select class="field" id="launchFilter"><option value="all">Vše – připravujeme</option><option value="jan">Plán na leden 2027</option><option value="later">Pozdější kolekce</option></select></div>
+                            <div><label class="field-label" for="launchFilter">Dostupnost</label><select class="field" id="launchFilter"><option value="all">Vše – připravujeme</option><option value="jan">Plán na leden 2027</option><option value="featured">IN 2027 – výběr</option><option value="later">Bez potvrzeného termínu</option></select></div>
                         </div>
                         <div class="catalog-meta">
                             <p aria-live="polite" id="shopResultCount">Načítání katalogu…</p><button class="text-link" id="resetShop" type="button">Zrušit filtry</button></div>
@@ -117,16 +103,9 @@
     <div class="ant-footer__brand-section">
       <div><a class="ant-footer__brand" href="index.html">ANTIRŌS</a>
       <p>Autorský fantasy svět pod dvěma slunci. Objevujte jeho přírodu, obyvatele, příběhy a tajemství.</p></div>
-      <a class="ant-footer__contact" href="autorka.html#socialni-site">Kontakt a spolupráce <span aria-hidden="true">→</span></a>
+      <a class="ant-footer__contact" href="podpora.html#kontakt">Kontakt a spolupráce <span aria-hidden="true">→</span></a>
     </div>
-    <div class="ant-footer__main">
-      <section><h2>Objevuj Antirōs</h2><ul><li><a href="vesmir.html">Vesmír</a></li><li><a href="atlas.html">Interaktivní atlas</a></li><li><a href="biomy-index.html">12 biomů</a></li><li><a href="kmeny-index.html">36 kmenů</a></li><li><a href="bestiar.html">Bestiář</a></li><li><a href="ayru.html">Ayru</a></li><li><a href="nyvare.html">Slovník Nyvarë</a></li><li><a href="kalendar.html">Kalendář</a></li></ul></section>
-      <section><h2>O projektu</h2><ul><li><a href="autorka.html">O autorce</a></li><li><a href="autorka.html#vize">Naše vize</a></li><li><a href="autorka.html#cile">Budoucí cíle</a></li><li><a href="autorka.html#socialni-site">Spolupráce</a></li></ul><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Kariéra</li><li>Novinky</li><li>Vývojový deník</li><li>Roadmapa</li><li>Mediální centrum</li></ul></div></section>
-      <section><h2>Podpora</h2><ul><li><a href="autorka.html#socialni-site">Kontakt</a></li><li><a href="ucet.html">Můj účet</a></li><li><a href="profil.html">Můj profil Ayru</a></li><li><a href="kmenovy-test.html">Kmenový test</a></li></ul><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Časté dotazy (FAQ)</li><li>Nahlásit chybu</li><li>Návrhy a zpětná vazba</li><li>Podpořit projekt</li></ul></div></section>
-      <section><h2>Obchod</h2><ul><li><a href="eshop.html">E-shop</a></li><li><a href="eshop.html#katalog">Produktový katalog</a></li></ul><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Moje objednávky</li><li>Platba a doprava</li><li>Vrácení zboží</li><li>Zákaznická podpora</li></ul></div></section>
-      <section><h2>Právní informace</h2><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Autorská práva</li><li>Podmínky používání</li><li>Ochrana osobních údajů</li><li>Nastavení cookies</li><li>Pravidla fanouškovské tvorby</li><li>Obchodní podmínky</li></ul></div></section>
-      <section class="ant-footer__social"><h2>Komunita</h2><ul class="ant-footer__social-list" data-footer-socials></ul><p data-footer-social-fallback><a href="autorka.html#socialni-site">Sociální sítě</a></p><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Pravidla komunity</li><li>Newsletter</li></ul></div></section>
-    </div>
+    <div class="ant-footer__main"><section><h2>Objevuj Antirōs</h2><ul><li><a href="vesmir.html">Vesmír</a></li><li><a href="atlas.html">Interaktivní atlas</a></li><li><a href="biomy-index.html">12 biomů</a></li><li><a href="kmeny-index.html">36 kmenů</a></li><li><a href="bestiar.html">Bestiář</a></li><li><a href="ayru.html">Ayru</a></li><li><a href="nyvare.html">Slovník Nyvarë</a></li><li><a href="kalendar.html">Kalendář</a></li></ul></section><section><h2>O projektu</h2><ul><li><a href="autorka.html">O autorce</a></li><li><a href="autorka.html#vize">Naše vize</a></li><li><a href="projekt.html#novinky">Novinky</a></li><li><a href="projekt.html#denik">Vývojový deník</a></li><li><a href="projekt.html#roadmapa">Roadmapa</a></li><li><a href="projekt.html#kariera">Kariéra</a></li><li><a href="projekt.html#spoluprace">Spolupráce</a></li><li><a href="projekt.html#media">Mediální centrum</a></li></ul></section><section><h2>Podpora</h2><ul><li><a href="podpora.html#kontakt">Kontakt</a></li><li><a href="podpora.html#faq">Časté dotazy (FAQ)</a></li><li><a href="podpora.html#chyba">Nahlásit chybu</a></li><li><a href="podpora.html#zpetna-vazba">Návrhy a zpětná vazba</a></li><li><a href="podpora.html#podpora">Podpořit projekt</a></li><li><a href="ucet.html">Můj účet</a></li><li><a href="profil.html">Můj profil Ayru</a></li><li><a href="kmenovy-test.html">Kmenový test</a></li></ul></section><section><h2>Obchod</h2><ul><li><a href="eshop.html">E-shop</a></li><li><a href="eshop.html#rocni-katalog">Katalog 2027</a></li><li><a href="eshop.html#katalog">Produktový katalog</a></li><li><a href="podpora.html#objednavky">Moje objednávky</a></li><li><a href="podpora.html#doprava">Platba a doprava</a></li><li><a href="podpora.html#vraceni">Vrácení zboží</a></li><li><a href="podpora.html#kontakt">Zákaznická podpora</a></li></ul></section><section><h2>Právní informace</h2><ul><li><a href="informace.html#autorska-prava">Autorská práva</a></li><li><a href="informace.html#podminky">Podmínky používání</a></li><li><a href="informace.html#soukromi">Ochrana osobních údajů</a></li><li><a href="informace.html#nastaveni">Nastavení cookies</a></li><li><a href="informace.html#fanousci">Pravidla fanouškovské tvorby</a></li><li><a href="informace.html#obchod">Obchodní podmínky</a></li></ul></section><section class="ant-footer__social"><h2>Komunita</h2><ul class="ant-footer__social-list" data-footer-socials></ul><p data-footer-social-fallback><a href="autorka.html#socialni-site">Sociální sítě</a></p><ul class="ant-footer__community"><li><a href="podpora.html#komunita">Pravidla komunity</a></li><li><a href="podpora.html#newsletter">Newsletter</a></li></ul></section></div>
     <div class="ant-footer__bottom">
       <p>© <span data-footer-year data-no-translate>2026</span> Antirōs · <a class="ant-footer__author" href="autorka.html" data-footer-author data-no-translate>Kira Arlette Thorne</a></p>
       <p>Všechna práva vyhrazena.</p>
@@ -135,9 +114,9 @@
     
   </div>
 </footer>
-        <script defer="" src="site-v3.js?v=3"></script>
-        <script defer="" src="eshop-data.js"></script>
-        <script defer="" src="eshop.js?v=en1"></script>
-        <script defer="" src="piluin-guide.js?v=en1"></script>
+        <script defer="" src="site-v3.js?v=4"></script>
+        <script defer="" src="eshop-data.js?v=wide1"></script>
+        <script defer="" src="eshop.js?v=wide1"></script>
+        <script defer="" src="piluin-guide.js?v=wide1"></script>
     </body>
 </html>

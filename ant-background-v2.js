@@ -38,13 +38,15 @@
     for (const [biome,names] of Object.entries(tribes)) if (page === biome || names.includes(page)) theme = biome;
     const requested = new URLSearchParams(location.search).get('biom');
     if (['atlas','mapa'].includes(page) && Object.prototype.hasOwnProperty.call(tribes,requested)) theme = requested;
-    const [base,glow,glow2,ink,kind] = themes[theme];
+    const isHome = page === 'index';
+    if(isHome) theme='sivrua';
+    let [base,glow,glow2,ink,kind] = themes[theme];
     const scene = document.createElement('div');
     scene.id = 'ant-bg-scene'; scene.setAttribute('aria-hidden','true');
     for (const [k,v] of Object.entries({'--ant-base':base,'--ant-glow':glow,'--ant-glow2':glow2})) scene.style.setProperty(k,v);
-    for (const name of ['land','nebula','mist','shade']) { const el = document.createElement('div'); el.className = 'ant-'+name; scene.append(el); }
+    for (const name of ['land','land-next','nebula','mist','shade']) { const el = document.createElement('div'); el.className = 'ant-'+name; scene.append(el); }
     const canvas = document.createElement('canvas'); scene.append(canvas);
-    if (Object.prototype.hasOwnProperty.call(tribes,theme)) { const url = new URL(theme+'.webp',root).href; const img = new Image(); img.onload = () => scene.style.setProperty('--ant-image',`url("${url}")`); img.src = url; }
+    if (!isHome && Object.prototype.hasOwnProperty.call(tribes,theme)) { const url = new URL(theme+'.webp',root).href; const img = new Image(); img.onload = () => scene.style.setProperty('--ant-image',`url("${url}")`); img.src = url; }
     const body = document.body;
     body.dataset.antTheme = theme; body.prepend(scene);
     const css = document.createElement('style'); css.id = 'ant-background-v2-style';
@@ -54,10 +56,14 @@ body.ant-bg-active { isolation: isolate; background: #070b14; }
 body.ant-bg-active::before { display: none; }
 body.ant-bg-active #starCanvas { visibility: hidden; }
 #ant-bg-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--ant-base); }
-#ant-bg-scene .ant-land, #ant-bg-scene .ant-nebula, #ant-bg-scene .ant-mist, #ant-bg-scene .ant-shade { position: absolute; inset: -5%; }
+#ant-bg-scene .ant-land, #ant-bg-scene .ant-land-next, #ant-bg-scene .ant-nebula, #ant-bg-scene .ant-mist, #ant-bg-scene .ant-shade { position: absolute; inset: -5%; }
 .ant-land { background: var(--ant-image, none) center / cover no-repeat; transform: translate3d(var(--ant-x,0px),var(--ant-y,0px),0) scale(1.05); transition: transform .6s ease-out; opacity: .76; }
 .ant-nebula { background: radial-gradient(ellipse at 18% 72%,var(--ant-glow2),transparent 55%), radial-gradient(ellipse at 76% 18%,var(--ant-glow),transparent 52%), radial-gradient(ellipse at 45% 45%,var(--ant-glow2),transparent 68%); animation: ant-nebula 34s ease-in-out infinite alternate; }
 .ant-mist { background: radial-gradient(ellipse at 25% 80%,var(--ant-glow),transparent 50%), radial-gradient(ellipse at 80% 75%,var(--ant-glow2),transparent 46%); opacity: .26; animation: ant-mist 27s ease-in-out infinite alternate; }
+#ant-bg-scene .ant-land-next {background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s ease;}
+body.ant-bg-active[data-ant-home] #ant-bg-scene .ant-land {opacity:1;background-size:cover;transition:opacity 1.4s ease;transform:none;}
+body.ant-bg-active[data-ant-home] #ant-bg-scene .ant-nebula{opacity:.23;}
+body.ant-bg-active[data-ant-home] #ant-bg-scene .ant-shade{background:linear-gradient(180deg,#04081015,#04081055 55%,#040810b0);}
 .ant-shade { background: linear-gradient(180deg,#04081066,#0408109c 45%,#040810c7),radial-gradient(ellipse at center,transparent 15%,#03060db0 100%); }
 #ant-bg-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 body[data-ant-theme="galaxy"] #ant-bg-scene .ant-shade { background: radial-gradient(ellipse at center,transparent,#03050b80),linear-gradient(180deg,#04081022,#04081055); }
@@ -94,7 +100,7 @@ body[data-ant-theme="galaxy"] #ant-bg-scene .ant-shade { background: radial-grad
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disabled = false; try { disabled = localStorage.getItem('ant-bg-motion') === 'off'; } catch (_) {}
     const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'ant-bg-toggle';
-    const settings = document.createElement('div'); settings.className = 'ant-bg-settings';
+    const settings = document.createElement('div'); settings.className = 'ant-bg-settings'; settings.id = 'ant-bg-settings';
     // Keep the control in the document flow, outside the footer's existing columns.
     (document.querySelector('footer') || body).append(settings);
     settings.append(toggle);
@@ -123,7 +129,42 @@ body[data-ant-theme="galaxy"] #ant-bg-scene .ant-shade { background: radial-grad
     }
     function tick(now){frame=0;if(disabled||reduced.matches||document.hidden)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;draw(now,dt,true);frame=requestAnimationFrame(tick);}
     function sync(){const off=disabled||reduced.matches;body.classList.toggle('ant-bg-off',off);const en=english();toggle.textContent=en?(off?'Background animation: off':'Background animation: on'):(off?'Animace pozadí: vypnuto':'Animace pozadí: zapnuto');toggle.setAttribute('aria-pressed',String(!off));toggle.setAttribute('aria-label',en?'Background animation':'Animace pozadí');toggle.disabled=reduced.matches;toggle.title=reduced.matches?(en?'Follows your device’s reduced motion setting.':'Respektuje nastavení omezení pohybu zařízení.'):'';if(frame)cancelAnimationFrame(frame);frame=0;last=0;scene.style.removeProperty('--ant-x');scene.style.removeProperty('--ant-y');if(off||document.hidden)draw(0,0,false);else frame=requestAnimationFrame(tick);}
-    toggle.addEventListener('click',()=>{disabled=!disabled;try{localStorage.setItem('ant-bg-motion',disabled?'off':'on');}catch(_){}sync();});
+    const landscapes = Object.keys(tribes);
+    const names = ['Şivrűa','Aqçuarïn','Shaqaar','Luravai','Muruven','Vhalmir','Møthaña','Velrahn','Ishvara','Dravari','Tzhorin','Veyran'];
+    let current=0, layer=0, imageRequest=0, rotation=0;
+    const lands=[scene.querySelector('.ant-land'),scene.querySelector('.ant-land-next')];
+    function rotateTo(index){
+      current=(index+landscapes.length)%landscapes.length;
+      const selection=current, next=landscapes[selection], request=++imageRequest;
+      const img=new Image(), url=new URL(next+'.webp',root).href;
+      img.onload=()=>{
+        if (request!==imageRequest) return;
+        const nextLayer=1-layer;
+        lands[nextLayer].style.backgroundImage='url("'+url+'")';
+        lands[nextLayer].style.opacity='1';lands[layer].style.opacity='0';layer=nextLayer;
+        theme=next;[base,glow,glow2,ink,kind]=themes[theme];body.dataset.antTheme=theme;
+        for(const [k,v] of Object.entries({'--ant-base':base,'--ant-glow':glow,'--ant-glow2':glow2}))scene.style.setProperty(k,v);
+        resize();
+        if(disabled||reduced.matches)draw(0,0,false);
+        const label=document.getElementById('landscapeName'), link=document.getElementById('landscapeLink');
+        if(label)label.textContent=names[selection];if(link)link.href=next+'.html';
+      };
+      img.onerror=()=>{};img.src=url;
+    }
+    function syncRotation(){
+      clearInterval(rotation);
+      if(isHome && !disabled && !reduced.matches && !document.hidden)rotation=setInterval(()=>rotateTo(current+1),10000);
+    }
+    if(isHome){
+      body.dataset.antHome='';lands[0].style.backgroundImage='url("'+new URL('sivrua.webp',root).href+'")';lands[0].style.opacity='1';
+      document.getElementById('landscapePrev')?.addEventListener('click',()=>{rotateTo(current-1);syncRotation();});
+      document.getElementById('landscapeNext')?.addEventListener('click',()=>{rotateTo(current+1);syncRotation();});
+      document.addEventListener('visibilitychange',syncRotation);
+      reduced.addEventListener?.('change',syncRotation);
+      toggle.addEventListener('click',()=>setTimeout(syncRotation,0));
+      syncRotation();
+    }
+    toggle.addEventListener('click' ,()=>{disabled=!disabled;try{localStorage.setItem('ant-bg-motion',disabled?'off':'on');}catch(_){}sync();});
     if (reduced.addEventListener) reduced.addEventListener('change',sync); else if (reduced.addListener) reduced.addListener(sync);document.addEventListener('visibilitychange',sync);
     addEventListener('resize',()=>{resize();if(disabled||reduced.matches)draw(0,0,false);},{passive:true});
     addEventListener('pointermove',e=>{if(disabled||reduced.matches||small.matches)return;scene.style.setProperty('--ant-x',`${(e.clientX/w-.5)*18}px`);scene.style.setProperty('--ant-y',`${(e.clientY/h-.5)*14}px`);},{passive:true});

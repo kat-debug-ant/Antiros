@@ -5,7 +5,15 @@
 
     const data = window.ANTIROS_SHOP;
 
-    const guide = window.ANTIROS_SHOP_GUIDE;
+    const inShop=Boolean(window.ANTIROS_SHOP_GUIDE);
+    const go=url=>{location.href=url;};
+    const guide = window.ANTIROS_SHOP_GUIDE || {
+      showCatalogue:()=>go('eshop.html#katalog'),showJanuary:()=>go('eshop.html?vyber=jan#katalog'),
+      showCollection:theme=>go('eshop.html?kolekce='+encodeURIComponent(theme)+'#katalog'),
+      showCategory:id=>go('eshop.html?kategorie='+encodeURIComponent(id)+'#katalog'),
+      showProduct:id=>go('eshop.html?produkt='+encodeURIComponent(id)),
+      showCart:()=>go('eshop.html#kosik')
+    };
 
     if (!data || !guide || document.querySelector('.piluin-widget')) return;
 
@@ -33,21 +41,22 @@
       <header class="piluin-head">
         <img class="piluin-avatar" src="piluin-guide.webp" alt="">
         <div class="piluin-heading"><strong id="piluinTitle">Piluin</strong><small><span class="piluin-online-dot"></span> Průvodce světem Antirōs</small></div>
+        <button class="piluin-reset" type="button" aria-label="Začít znovu">↻</button>
         <button class="piluin-close" type="button" aria-label="Zavřít Piluina">×</button>
       </header>
       <div class="piluin-chat" role="log" aria-live="polite" aria-label="Rozhovor s Piluinem"></div>
       <div class="piluin-form-wrap">
         <form class="piluin-form">
-          <input class="piluin-input" type="text" maxlength="160" aria-label="Napiš otázku pro Piluina" placeholder="Např. dárek do 300 Kč…">
+          <input class="piluin-input" type="text" maxlength="160" aria-label="Napiš otázku pro Piluina" placeholder="Např. mapa, účet nebo dárek…">
           <button type="submit" class="piluin-send" aria-label="Odeslat otázku" disabled>➤</button>
         </form>
         <p class="piluin-disclaimer">Jednoduchý interaktivní průvodce · bez AI a odesílání zpráv.</p>
       </div>
     </section>
     <button class="piluin-launch" type="button" aria-label="Otevřít pomocníka Piluina" aria-controls="piluinPanel" aria-expanded="false">
-      <span class="piluin-prompt" aria-hidden="true">Ahoj! Pomůžu ti najít poklad. ✨</span>
+      <span class="piluin-prompt" aria-hidden="true">Ahoj! Potřebuješ pomoc?</span>
       <img src="piluin-guide.webp" alt="">
-      <span class="piluin-launch-label">✦ Piluin · Pomocník</span>
+      <span class="piluin-launch-label">Piluin · Pomocník</span>
     </button>`;
 
     document.body.append(widget);
@@ -130,7 +139,7 @@
 
     function welcome() {
 
-        message('Ahoj, poutníku! ✨ Jsem Piluin, malý průvodce Antirōsem. Rád ti pomůžu najít něco krásného v našem budoucím obchodě. Co spolu prozkoumáme?');
+        message('Ahoj! Jsem Piluin. Pomůžu ti najít cestu po Antirōsu, objevovat biomy nebo procházet připravované produkty.');
 
         mainMenu();
 
@@ -139,19 +148,14 @@
     function mainMenu() {
 
         buttons([
-
-            ['✦ Kolekce na leden', () => answer('Co chystáte v lednu?')],
-
-            ['❋ Piluin kolekce', () => answer('Chci kolekci Piluin')],
-
-            ['◈ Biomy a kmeny', () => answer('Jaké máte biomy a kmeny?')],
-
-            ['🎁 Tip na dárek', () => answer('Doporuč mi dárek')],
-
-            ['▱ Můj košík', () => answer('Ukaž mi košík')],
-
-            ['ⓘ Dostupnost produktů', () => answer('Můžu už objednávat?')]
-
+            ['Prozkoumat mapu',()=>go('atlas.html')],
+            ['Najít svůj kmen',()=>go('kmenovy-test.html')],
+            ['Bestiář',()=>go('bestiar.html')],
+            ['Slovník Nyvarë',()=>go('nyvare.html')],
+            ['Katalog 2027',()=>go('eshop.html#rocni-katalog')],
+            ['Pomoc s účtem',()=>go('podpora.html#faq')],
+            ['Tip na dárek',()=>answer('Doporuč mi dárek')],
+            ['Otevřít košík',()=>action(guide.showCart)]
         ]);
 
     }
@@ -203,6 +207,29 @@
 
         message(raw, 'user');
 
+        if (/(prihlas|heslo|registrac|ucet|login|password|account|sign in)/.test(q)) {
+            message('S účtem ti pomůže stránka Můj účet nebo naše časté dotazy.');
+            buttons([['Můj účet',()=>go('ucet.html')],['Časté dotazy (FAQ)',()=>go('podpora.html#faq')]]);
+            return;
+        }
+        if (/(karier|spoluprac|career|collaborat|kontakt|contact|chyba|report a bug)/.test(q)) {
+            message('Tady najdeš informace o spolupráci, kontaktech a hlášení chyb.');
+            buttons([['Kariéra',()=>go('projekt.html#kariera')],['Kontakt',()=>go('podpora.html#kontakt')],['Nahlásit chybu',()=>go('podpora.html#chyba')]]);return;
+        }
+        if (/(nyvare|slovnik|jazyk|dictionary|language)/.test(q) && !/(produkt|koup|cena|price|buy|shop)/.test(q)) {
+            message('Nyvarë je jazyk Ayru. Slovník obsahuje slova a jejich výslovnost.');
+            buttons([['Slovník Nyvarë',()=>go('nyvare.html')]]);return;
+        }
+        if (/(test|quiz|my tribe|svuj kmen)/.test(q)) {
+            buttons([['Kmenový test',()=>go('kmenovy-test.html')]]);return;
+        }
+        if (/(mapa|atlas|map|besti(ar|ar)|bestiary|tvory|zvirata|creatures)/.test(q) && !/(darek|produkt|gift|price|cena)/.test(q)) {
+            message('Vyber si, kterou část Antirōsu chceš objevovat.');
+            buttons([['Interaktivní atlas',()=>go('atlas.html')],['Bestiář',()=>go('bestiar.html')],['12 biomů',()=>go('biomy-index.html')]]);return;
+        }
+        if (/(rok|rocni|katalog|catalogue|catalog|2028)/.test(q) && !/(darek|gift|do [0-9])/.test(q)) {
+            buttons([['Roční katalog',()=>go('eshop.html#rocni-katalog')],['Produktový katalog',()=>action(guide.showCatalogue)]]);return;
+        }
         const budgetMatch = q.match(/(?:do|max(?:imalne)?|pod|rozpocet|under|up to|budget)\s*(\d[\d\s]*)\s*(?:kc|korun|czk)?/);
 
         const budget = budgetMatch ? Number(budgetMatch[1].replace(/\s/g, '')) : null;
@@ -236,8 +263,8 @@
         }
 
         if (/biom|kmen|tribe/.test(q) && !exactTheme && !cat && budget === null) {
-            message('Antirōs má 12 biomů a 36 kmenů. Každý bude mít své motivy. Vyber si biomek nebo napiš název konkrétního kmene.');
-            buttons(biomes.map(b => [b.name, () => action(() => guide.showCollection(b.name))]));
+            message('Antirōs má 12 biomů a 36 kmenů. Vyber si krajinu nebo navštiv přehled kmenů.');
+            buttons([['12 biomů',()=>go('biomy-index.html')],['36 kmenů',()=>go('kmeny-index.html')],['Produktové kolekce',()=>go('eshop.html#rocni-katalog')]]);
             return;
         }
 
@@ -316,7 +343,7 @@
             return;
         }
 
-        message('Na tuhle otázku ještě neumím odpovědět. Jsem zatím jednoduchý průvodce katalogem, ne živá AI. Zkus název produktu, kategorii, biom nebo třeba „dárek do 300 Kč“.');
+        message('Na tuhle otázku ještě neumím odpovědět. Jsem jednoduchý průvodce, ne živá AI. Zkus mapu, účet, biom nebo třeba „dárek do 300 Kč“.');
 
         buttons([
             ['Prohlédnout celý katalog', () => action(guide.showCatalogue)],
@@ -328,6 +355,7 @@
     launch.addEventListener('click', () => toggle(panel.hidden));
 
     closeButton.addEventListener('click', () => toggle(false));
+    widget.querySelector('.piluin-reset').addEventListener('click',()=>{log.replaceChildren();welcome();});
 
     input.addEventListener('input', () => {
         send.disabled = !input.value.trim();

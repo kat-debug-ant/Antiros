@@ -8,17 +8,19 @@
         <title>ANTIRŌS | Svět pod dvěma slunci</title>
         <link href="home-main.css?v=4" rel="stylesheet"/>
         <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-        <link href="home-v3.css" rel="stylesheet"/>
+        <link href="home-v3.css?v=4" rel="stylesheet"/>
     <link rel="stylesheet" href="navigation.css?v=author1">
-<script defer src="language.js?v=footer2"></script>
-<script defer src="navigation.js?v=author1"></script>
-<link rel="stylesheet" href="footer.css?v=2">
+<script defer src="language.js?v=wide1"></script>
+<script defer src="navigation.js?v=wide1"></script>
+<link rel="stylesheet" href="footer.css?v=3">
 <script defer src="author-config.js?v=3"></script>
 <script defer src="footer.js?v=1"></script>
+<link rel="stylesheet" href="accessibility.css?v=1">
+<link rel="stylesheet" href="piluin-guide.css?v=wide1">
 </head>
     <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
-<canvas aria-hidden="true" id="starCanvas"></canvas>
+
 <header class="ant-nav" id="top">
  <div class="ant-nav__bar">
   <a class="ant-nav__brand" href="index.html" aria-label="Antirōs – domovská stránka"><span class="ant-nav__brand-mark"><svg aria-hidden="true" fill="none" viewBox="0 0 32 32"><path d="M16 2 22 13 30 16 22 19 16 30 10 19 2 16 10 13 16 2Z" stroke-width="1.2"/><circle cx="16" cy="16" r="3.5" stroke-width="1"/></svg></span><span><span class="ant-nav__word">ANTIRŌS</span><span class="ant-nav__tag">Svět pod dvěma slunci</span></span></a>
@@ -33,52 +35,18 @@
  </div>
 </header>
         <main id="main">
-            <section class="hero" id="vesmir">
-                <div class="container hero-grid">
-                    <div class="hero-copy">
-                        <p class="eyebrow">Galaxie Kyr’shaol · Soustava Thar’kael</p>
-                        <h1>Antirōs<span>Svět pod dvěma slunci</span></h1>
-                        <p class="hero-desc">Daleko za hranicemi známého vesmíru se rodí příběhy, které Země nikdy nepoznala. <strong>Vstup do světa Ayru, tajemných bytostí, prastarých kmenů a divoké přírody.</strong></p>
-                        <div class="actions"><a class="btn btn-outline" href="ucet.html">Můj účet ✧</a><a class="btn btn-primary" href="biomy-index.html">Prozkoumat svět <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="m5 12 14 0m-6-6 6 6-6 6"></path></svg></a><a class="btn btn-outline" href="atlas.html?v=22">Otevřít mapu</a></div>
-                        <div class="hero-legend">
-                            <div><span>02</span><small>Slunce</small></div>
-                            <div class="vline"></div>
-                            <div><span>09</span><small>Planet</small></div>
-                            <div class="vline"></div>
-                            <div><span>12</span><small>Biomů</small></div>
-                        </div>
-                    </div>
-                    <div class="orbit-side">
-                        <iframe height="750" src="tharkael-animace.html" style="border:0; background:transparent; color-scheme:dark;" title="Soustava Thar’kael" width="100%">
-</iframe>
-                        <div class="orbit-wrap" style="position:absolute; visibility:hidden; pointer-events:none;">
-<canvas aria-label="Animovaná fantasy hvězdná soustava Thar’kael: devět planet obíhá kolem dvou sluncí. Antirōs je třetí planeta. Kliknutím na planetu zobrazíš její pozici." id="orbitCanvas" role="img" tabindex="0"></canvas>
-<div class="orbit-caption"><span class="dot"></span>Živá hvězdná soustava</div><button aria-label="Pozastavit pohyb hvězdné soustavy" aria-pressed="false" class="orbit-toggle" id="orbitToggle" type="button">Ⅱ Zastavit pohyb</button>
-<div aria-live="polite" class="orbit-tip" id="orbitTip">Antirōs · třetí planeta</div>
-                            <div class="orbit-foot">THAR’KAEL / IX PLANET</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="scroll-cue">Objevuj</div>
-            </section>
-            <section aria-label="O Antirōsu" class="intro-band">
-                <div class="container intro-grid">
-                    <article><strong>Dvě hvězdy. Jeden osud.</strong><p>Devět planet v soustavě Thar’kael. Třetí z nich ukrývá Antirōs.</p>
-                    </article>
-                    <article><strong>36 kmenů Ayru</strong><p>Třicet šest jedinečných kmenů, které spojuje pouto s přírodou.</p>
-                    </article>
-                    <article><strong>Svět, který žije</strong><p>Dvanáct biomů, vlastní jazyk Nyvarë, příběhy a legendy.</p>
-                    </article>
-                </div>
-            </section>
-            <section class="portal-hub">
-                <div class="container">
-                    <p class="hub-eyebrow">OBJEVUJ SVĚT ANTI RŌSU</p>
-                    <h2>Vyber si vlastní cestu</h2>
-                    <div class="hub-grid"><a href="atlas.html?v=22"><span>⌾</span><strong>Interaktivní atlas</strong><small>12 biomů · 1 superkontinent</small></a><a href="kmeny-index.html"><span>◈</span><strong>Kronika Ayru</strong><small>36 kmenů a jejich příběhy</small></a><a href="nyvare.html"><span>✎</span><strong>Jazyk Nyvarë</strong><small>Slovník a výslovnost</small></a><a href="kalendar.html"><span>◷</span><strong>Kalendář</strong><small>480 místních dnů</small></a><a href="kmenovy-test.html"><span>✧</span><strong>Kmenový test</strong><small>Objev svůj herní výsledek</small></a></div>
-                </div>
-            </section>
-            <section class="section biomes" id="biomy">
+            <section class="hero landing-hero" id="vesmir"><div class="container landing-inner">
+  <div class="landing-copy"><p class="eyebrow">Galaxie Kyr’shaol · Soustava Thar’kael</p>
+  <h1>Antirōs<span>Svět pod dvěma slunci</span></h1>
+  <p>Objev neznámou planetu, její zvířata, přírodu a 36 kmenů Ayru.</p>
+  <div class="actions"><a class="btn btn-primary" href="atlas.html">Prozkoumat mapu</a><a class="btn btn-outline" href="kmenovy-test.html">Najít svůj kmen</a></div>
+  <p class="landing-facts">12 biomů · 36 kmenů · 2 slunce</p>
+  </div>
+  <div class="landing-scene" aria-label="Výběr pozadí"><span class="landing-scene-label">Právě objevuješ</span><strong id="landscapeName" data-no-translate>Şivrűa</strong><div class="landing-scene-controls"><button type="button" id="landscapePrev" aria-label="Předchozí biom">‹</button><button type="button" id="landscapeNext" aria-label="Další biom">›</button><a href="sivrua.html" id="landscapeLink">Otevřít biom →</a></div><a class="landing-motion" href="#ant-bg-settings">Nastavení animací</a></div>
+  </div></section>
+  <section class="landing-hub container" aria-label="Kde začít"><h2>Kde začít</h2><div class="landing-grid"><a class="landing-card" href="biomy-index.html"><img src="sivrua.webp" alt="" loading="lazy"><div><strong>Svět a příroda</strong><span>Prozkoumej všech 12 biomů.</span></div></a><a class="landing-card" href="kmeny-index.html"><img src="muruven.webp" alt="" loading="lazy"><div><strong>Ayru a jejich kmeny</strong><span>Poznej obyvatele planety.</span></div></a><a class="landing-card" href="bestiar.html"><img src="piluin-guide.webp" alt="" loading="lazy"><div><strong>Bestiář</strong><span>Objev zvířata a tvory.</span></div></a><a class="landing-card" href="nyvare.html"><img src="velrahn.webp" alt="" loading="lazy"><div><strong>Jazyk Nyvarë</strong><span>Nauč se nová slova.</span></div></a><a class="landing-card" href="eshop.html"><img src="piluin-guide.webp" alt="" loading="lazy"><div><strong>Katalog 2027</strong><span>Prohlédni si připravované produkty.</span></div></a><a class="landing-card" href="autorka.html"><img src="author-avatar.webp" alt="" loading="lazy"><div><strong>O autorce</strong><span>Poznej Kiru a její vizi.</span></div></a></div></section><section class="landing-news container"><div><h2>Novinky Antirōsu</h2><p>Nové zápatí, dvojjazyčný web a plán kolekcí na rok 2027.</p></div><a href="projekt.html#novinky">Přečíst novinky</a></section>
+<section class="container landing-solar"><details id="solarDetails"><summary>Prohlédnout hvězdnou soustavu Thar’kael</summary><p>Dvě slunce a devět planet. Antirōs je třetí z nich.</p><div id="solarHost"></div><a href="vesmir.html">Více o vesmíru</a></details></section>
+<section class="section biomes" id="biomy">
                 <div class="container">
                     <div class="section-head"><span class="eyebrow">Dvanáct tváří jedné planety</span><h2>Prozkoumej biomy Antirōsu</h2>
                         <p>Od věčně zelených džunglí přes zářivé oceány až po létající ostrovy. Každý kout planety skrývá vlastní život, tajemství a své kmeny Ayru.</p>
@@ -160,16 +128,9 @@
     <div class="ant-footer__brand-section">
       <div><a class="ant-footer__brand" href="index.html">ANTIRŌS</a>
       <p>Autorský fantasy svět pod dvěma slunci. Objevujte jeho přírodu, obyvatele, příběhy a tajemství.</p></div>
-      <a class="ant-footer__contact" href="autorka.html#socialni-site">Kontakt a spolupráce <span aria-hidden="true">→</span></a>
+      <a class="ant-footer__contact" href="podpora.html#kontakt">Kontakt a spolupráce <span aria-hidden="true">→</span></a>
     </div>
-    <div class="ant-footer__main">
-      <section><h2>Objevuj Antirōs</h2><ul><li><a href="vesmir.html">Vesmír</a></li><li><a href="atlas.html">Interaktivní atlas</a></li><li><a href="biomy-index.html">12 biomů</a></li><li><a href="kmeny-index.html">36 kmenů</a></li><li><a href="bestiar.html">Bestiář</a></li><li><a href="ayru.html">Ayru</a></li><li><a href="nyvare.html">Slovník Nyvarë</a></li><li><a href="kalendar.html">Kalendář</a></li></ul></section>
-      <section><h2>O projektu</h2><ul><li><a href="autorka.html">O autorce</a></li><li><a href="autorka.html#vize">Naše vize</a></li><li><a href="autorka.html#cile">Budoucí cíle</a></li><li><a href="autorka.html#socialni-site">Spolupráce</a></li></ul><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Kariéra</li><li>Novinky</li><li>Vývojový deník</li><li>Roadmapa</li><li>Mediální centrum</li></ul></div></section>
-      <section><h2>Podpora</h2><ul><li><a href="autorka.html#socialni-site">Kontakt</a></li><li><a href="ucet.html">Můj účet</a></li><li><a href="profil.html">Můj profil Ayru</a></li><li><a href="kmenovy-test.html">Kmenový test</a></li></ul><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Časté dotazy (FAQ)</li><li>Nahlásit chybu</li><li>Návrhy a zpětná vazba</li><li>Podpořit projekt</li></ul></div></section>
-      <section><h2>Obchod</h2><ul><li><a href="eshop.html">E-shop</a></li><li><a href="eshop.html#katalog">Produktový katalog</a></li></ul><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Moje objednávky</li><li>Platba a doprava</li><li>Vrácení zboží</li><li>Zákaznická podpora</li></ul></div></section>
-      <section><h2>Právní informace</h2><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Autorská práva</li><li>Podmínky používání</li><li>Ochrana osobních údajů</li><li>Nastavení cookies</li><li>Pravidla fanouškovské tvorby</li><li>Obchodní podmínky</li></ul></div></section>
-      <section class="ant-footer__social"><h2>Komunita</h2><ul class="ant-footer__social-list" data-footer-socials></ul><p data-footer-social-fallback><a href="autorka.html#socialni-site">Sociální sítě</a></p><div class="ant-footer__planned"><p class="ant-footer__planned-label">Připravujeme</p><ul><li>Pravidla komunity</li><li>Newsletter</li></ul></div></section>
-    </div>
+    <div class="ant-footer__main"><section><h2>Objevuj Antirōs</h2><ul><li><a href="vesmir.html">Vesmír</a></li><li><a href="atlas.html">Interaktivní atlas</a></li><li><a href="biomy-index.html">12 biomů</a></li><li><a href="kmeny-index.html">36 kmenů</a></li><li><a href="bestiar.html">Bestiář</a></li><li><a href="ayru.html">Ayru</a></li><li><a href="nyvare.html">Slovník Nyvarë</a></li><li><a href="kalendar.html">Kalendář</a></li></ul></section><section><h2>O projektu</h2><ul><li><a href="autorka.html">O autorce</a></li><li><a href="autorka.html#vize">Naše vize</a></li><li><a href="projekt.html#novinky">Novinky</a></li><li><a href="projekt.html#denik">Vývojový deník</a></li><li><a href="projekt.html#roadmapa">Roadmapa</a></li><li><a href="projekt.html#kariera">Kariéra</a></li><li><a href="projekt.html#spoluprace">Spolupráce</a></li><li><a href="projekt.html#media">Mediální centrum</a></li></ul></section><section><h2>Podpora</h2><ul><li><a href="podpora.html#kontakt">Kontakt</a></li><li><a href="podpora.html#faq">Časté dotazy (FAQ)</a></li><li><a href="podpora.html#chyba">Nahlásit chybu</a></li><li><a href="podpora.html#zpetna-vazba">Návrhy a zpětná vazba</a></li><li><a href="podpora.html#podpora">Podpořit projekt</a></li><li><a href="ucet.html">Můj účet</a></li><li><a href="profil.html">Můj profil Ayru</a></li><li><a href="kmenovy-test.html">Kmenový test</a></li></ul></section><section><h2>Obchod</h2><ul><li><a href="eshop.html">E-shop</a></li><li><a href="eshop.html#rocni-katalog">Katalog 2027</a></li><li><a href="eshop.html#katalog">Produktový katalog</a></li><li><a href="podpora.html#objednavky">Moje objednávky</a></li><li><a href="podpora.html#doprava">Platba a doprava</a></li><li><a href="podpora.html#vraceni">Vrácení zboží</a></li><li><a href="podpora.html#kontakt">Zákaznická podpora</a></li></ul></section><section><h2>Právní informace</h2><ul><li><a href="informace.html#autorska-prava">Autorská práva</a></li><li><a href="informace.html#podminky">Podmínky používání</a></li><li><a href="informace.html#soukromi">Ochrana osobních údajů</a></li><li><a href="informace.html#nastaveni">Nastavení cookies</a></li><li><a href="informace.html#fanousci">Pravidla fanouškovské tvorby</a></li><li><a href="informace.html#obchod">Obchodní podmínky</a></li></ul></section><section class="ant-footer__social"><h2>Komunita</h2><ul class="ant-footer__social-list" data-footer-socials></ul><p data-footer-social-fallback><a href="autorka.html#socialni-site">Sociální sítě</a></p><ul class="ant-footer__community"><li><a href="podpora.html#komunita">Pravidla komunity</a></li><li><a href="podpora.html#newsletter">Newsletter</a></li></ul></section></div>
     <div class="ant-footer__bottom">
       <p>© <span data-footer-year data-no-translate>2026</span> Antirōs · <a class="ant-footer__author" href="autorka.html" data-footer-author data-no-translate>Kira Arlette Thorne</a></p>
       <p>Všechna práva vyhrazena.</p>
@@ -182,76 +143,10 @@
 <div class="lore-dialog-head"><span class="lore-overline">ANTIRŌS · ENCYKLOPEDIE</span><button aria-label="Zavřít profil" class="icon-button" id="loreClose" type="button">×</button></div>
             <div class="lore-content" id="loreContent"></div>
 </dialog>
-<script defer="" src="home-main.js?v=23"></script>
-        <style>
-.antiros-twinkle {
-    position: fixed;
-    border-radius: 50%;
-    background: white;
-    pointer-events: none;
-    box-shadow: 0 0 6px #b8d9ff;
-    animation: antirosTwinkle 4s ease-in-out infinite;
-}
-@keyframes antirosTwinkle {
-    0%, 100% {
-        opacity: 0.15;
-    }
-    45% {
-        opacity: 0.95;
-    }
-    70% {
-        opacity: 0.35;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .antiros-twinkle {
-        animation: none;
-    }
-}
-</style>
-        <script>
-
-const starLayer = document.createElement("div");
-
-starLayer.style.cssText = `
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-`;
-
-starLayer.setAttribute("aria-hidden", "true");
-document.body.appendChild(starLayer);
-
-for (let i = 0; i < 80; i++) {
-
-    const star = document.createElement("span");
-
-    const size = Math.random() * 2 + 1;
-
-
-    star.className = "antiros-twinkle";
-
-    star.style.width = size + "px";
-
-    star.style.height = size + "px";
-
-    star.style.left = Math.random() * 100 + "%";
-
-    star.style.top = Math.random() * 100 + "%";
-
-    star.style.animationDuration =
-        (Math.random() * 5 + 3) + "s";
-
-    star.style.animationDelay =
-        -(Math.random() * 8) + "s";
-
-
-    starLayer.appendChild(star);
-}
-</script>
+<script defer="" src="home-main.js?v=24"></script>
+        
     
-<script src="ant-background-v2.js?v=3" defer></script>
+<script src="ant-background-v2.js?v=4" defer></script>
+<script defer src="eshop-data.js?v=wide1"></script><script defer src="piluin-guide.js?v=wide1"></script>
 </body>
 </html>

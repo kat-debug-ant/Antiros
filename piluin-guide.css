@@ -381,3 +381,11 @@
         transition: none!important
     }
 }
+
+.piluin-reset{min-width:36px;min-height:36px;background:#173c36;color:#e6eedc;border:1px solid #a2dbbf55;border-radius:8px;cursor:pointer;font-size:1.1rem!important;}
+.piluin-launch img{width:clamp(56px,6.5vw,86px);}
+.piluin-launch-label{font-size:.8rem;padding:7px 12px;}
+.piluin-widget .piluin-quick{gap:7px;}.piluin-widget .piluin-action{min-height:40px;font-size:.85rem;}
+.piluin-widget .piluin-input{font-size:16px;}
+@media(max-width:600px){.piluin-launch img{width:52px}.piluin-launch-label{font-size:.7rem}.piluin-prompt{display:none}.piluin-widget .piluin-action{min-height:44px}.piluin-widget{right:10px;bottom:10px}.piluin-panel{max-height:calc(100dvh - 100px)}}
+body.ant-bg-off .piluin-launch img,body.ant-bg-off .piluin-prompt{animation:none!important}

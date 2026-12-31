@@ -17,13 +17,14 @@
 
     const normalize = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-    const price = n => new Intl.NumberFormat('cs-CZ', {
+    const price = n => new Intl.NumberFormat(window.AntI18n?.lang === 'en' ? 'en-GB' : 'cs-CZ', {
         style: 'currency',
         currency: 'CZK',
         maximumFractionDigits: 0
     }).format(n);
 
     const money = p => p.priceLabel || price(p.price);
+    const featuredIds = new Set(['plys-02','piluin','domov-12','limit-01','emotikony-anim','karta-ayru']);
 
     const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
 
@@ -76,7 +77,7 @@
 
             if (!belongs(p, state.collection)) return false;
 
-            if (state.launch === 'jan' && !p.january || state.launch === 'later' && p.january) return false;
+            if (state.launch === 'jan' && !p.january || state.launch === 'later' && p.january || state.launch === 'featured' && !featuredIds.has(p.id)) return false;
 
             return !query || normalize(window.AntI18n?.search([p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)]) || [p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)].join(' ')).includes(query);
 
@@ -112,18 +113,7 @@
     };
 
     const renderCategories = () => {
-
-        const options = [
-            {
-                id: 'all',
-                name: 'Všechny produkty',
-                symbol: '✧'
-            },
-            ...categories
-        ];
-
-        $('categoryList').innerHTML = options.map(c => '<button type="button" class="category-button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCategory) + '"><span class="cat-icon" aria-hidden="true">' + esc(c.symbol) + '</span><span>' + esc(c.name) + '</span><span class="cat-count">' + (c.id === 'all' ? products.length : products.filter(p => p.category === c.id).length) + '</span></button>').join('');
-
+        $('categoryList').innerHTML = '<option value="all">Všechny kategorie</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
     };
 
     const render = () => {
@@ -140,11 +130,11 @@
 
             const theme = state.collection === 'all' ? p.theme : state.collection;
 
-            return '<article class="shop-product">' + displayArt(p, theme) + '<div class="shop-product-body"><span class="shop-product-category">' + esc(catMap[p.category].name) + ' · ' + esc(theme) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.description) + '</p><div class="shop-product-bottom"><span class="shop-product-price">' + esc(money(p)) + '</span><button type="button" class="shop-detail-btn" data-product="' + p.id + '" aria-label="Detail: ' + esc(p.name) + '">Detail →</button></div></div></article>';
+            return '<article class="shop-product">' + displayArt(p, theme) + '<div class="shop-product-body"><span class="shop-product-category">' + esc(catMap[p.category].name) + ' · ' + esc(theme) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.description) + '</p><div class="shop-product-bottom"><span class="shop-product-price">' + esc(money(p)) + '<small>Orientační cena</small></span><button type="button" class="shop-detail-btn" data-product="' + p.id + '" aria-label="Detail: ' + esc(p.name) + '">Detail →</button></div></div></article>';
 
         }).join('');
 
-        for (const b of $('categoryList').querySelectorAll('[data-cat]')) b.setAttribute('aria-pressed', String(b.dataset.cat === activeCategory));
+        $('categoryList').value = activeCategory;
 
     };
 
@@ -202,6 +192,15 @@
     $('heroProductCount').textContent = products.length;
 
     renderCategories();
+    const tile = p => '<button type="button" class="annual-item" data-product="'+esc(p.id)+'">'+displayArt(p,p.theme)+'<span class="annual-item-text"><strong>'+esc(p.name)+'</strong><span>'+esc(money(p))+'</span><small>Orientační cena</small></span></button>';
+    $('annualNew').innerHTML=products.filter(p=>p.january).map(tile).join('');
+    $('annualFeatured').innerHTML=products.filter(p=>featuredIds.has(p.id)).map(tile).join('');
+    const y = $('annualYear');
+    y.addEventListener('change',()=>{$('annual2027').hidden=y.value!=='2027';$('annualEmpty').hidden=y.value==='2027';});
+    document.querySelectorAll('[data-catalog-view]').forEach(button=>button.addEventListener('click',()=>{
+        reset();state.launch=button.dataset.catalogView;$('launchFilter').value=state.launch;refresh();scrollCatalog();
+    }));
+    $('rocni-katalog').addEventListener('click',e=>{const btn=e.target.closest('[data-product]');if(btn)openProduct(btn.dataset.product);});
     render();
 
     // Local demo shopping cart; no order is submitted or sent anywhere.
@@ -337,10 +336,8 @@
 
     $('cardJanuary').addEventListener('click', selectJanuary);
 
-    $('categoryList').addEventListener('click', e => {
-        const b = e.target.closest('[data-cat]');
-        if (!b) return;
-        activeCategory = b.dataset.cat;
+    $('categoryList').addEventListener('change', e => {
+        activeCategory = e.target.value;
         refresh();
     });
 
@@ -423,7 +420,12 @@
 
     };
 
-    const initialProduct = new URLSearchParams(location.search).get('produkt');
+    const params = new URLSearchParams(location.search);
+    if (['2027','2028'].includes(params.get('rok'))) {y.value=params.get('rok');y.dispatchEvent(new Event('change'));}
+    if (['jan','featured','later'].includes(params.get('vyber'))) {state.launch=params.get('vyber');$('launchFilter').value=state.launch;refresh();}
+    if (themes.includes(params.get('kolekce'))) {state.collection=params.get('kolekce');$('collectionFilter').value=state.collection;refresh();}
+    if (catMap[params.get('kategorie')]) {activeCategory=params.get('kategorie');refresh();}
+    const initialProduct = params.get('produkt');
 
     if (initialProduct && productMap[initialProduct]) openProduct(initialProduct);
     else if (location.hash === '#kosik') $('shopCart').showModal();

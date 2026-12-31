@@ -871,3 +871,34 @@
         justify-content: center
     }
 }
+
+/* Annual catalogue, clear filtering and a smaller reading hierarchy. */
+.annual-hero{padding:42px 0!important;min-height:0!important;}
+.annual-hero-grid{display:grid;grid-template-columns:1.6fr .6fr;align-items:center;gap:24px;}
+.annual-hero-grid h1{font-size:clamp(2.4rem,6vw,4.7rem);margin:0 0 12px;color:#eddbb6;}
+.annual-hero-grid .lead{max-width:620px;font-size:1.1rem;}
+.annual-hero-grid img{max-height:210px;width:100%;object-fit:contain;filter:drop-shadow(0 10px 24px #0009);}
+.annual-stat{margin:18px 0 0;color:#d0dbe2;}
+.annual-catalog{padding:32px 0;scroll-margin-top:100px;}
+.annual-title,.annual-group-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 18px;}
+.annual-title h2,.annual-group-head h3{margin:0;color:#ead4ab;font-family:Georgia,serif;}
+.annual-title h2{font-size:clamp(1.8rem,4vw,2.7rem);}
+.annual-group-head h3{font-size:clamp(1.2rem,3vw,1.8rem);}
+.annual-title p,.annual-group-head p{margin:8px 0 0;color:#c5d0da;max-width:650px;font-size:1rem;}
+.annual-title label{display:grid;gap:6px;min-width:120px;}
+.annual-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0 32px;}
+.annual-item{background:#101d2cee;color:#f0e2c7;border:1px solid #d5b97c42;border-radius:10px;padding:0;overflow:hidden;text-align:left;cursor:pointer;min-width:0;}
+.annual-item:hover{border-color:#e5c78d;}
+.annual-item .product-art{min-height:0;height:105px;border-radius:0;}
+.annual-item-text{display:grid;gap:5px;padding:12px;font:inherit;}
+.annual-item-text strong{font-size:.92rem;line-height:1.35;}
+.annual-item-text span{font-size:1rem;color:#e5c78d;font-weight:650;}
+.annual-item-text small,.shop-product-price small{display:block;color:#aebdcb;font-size:.73rem;font-weight:400;}
+.collection-disclosure{background:#101d2ce8;border:1px solid #d5b97c40;border-radius:12px;padding:15px;}
+.collection-disclosure summary{padding:10px;cursor:pointer;font-size:1rem;color:#e5c78d;margin-bottom:8px;}
+.catalog-layout{display:block;}.catalog-controls{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:14px;background:#0e1929f5;border:1px solid #d5b97c40;border-radius:10px;}
+.catalog-controls .search-wrap{grid-column:span 2;}.catalog-controls label{font-size:.88rem;}.catalog-controls .field{font-size:1rem;height:46px;}
+@media(max-width:1000px){.annual-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.annual-hero-grid{grid-template-columns:1fr .35fr}.annual-hero-grid img{max-height:120px}.annual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.catalog-controls .search-wrap{grid-column:1/-1}.annual-title label{width:100%}}
+
+.annual-item .shop-product-art{min-height:0;height:112px;border-radius:0}.annual-item .art-caption{display:none}.annual-item .art-stamp{font-size:.55rem;max-width:100%;white-space:normal}.annual-item .shop-product-art img{height:100%;width:100%;object-fit:contain}

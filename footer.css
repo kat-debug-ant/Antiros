@@ -78,3 +78,7 @@ footer.ant-footer .ant-footer__main section {min-width:0;}
 }
 
 @media (max-width:500px) { footer.ant-footer .ant-footer__brand-section {align-items:flex-start;} }
+
+footer.ant-footer .ant-footer__community {margin-top:14px;}
+footer.ant-footer .ant-footer__main a {display:inline-block;min-height:26px;padding:2px 0;}
+@media (max-width:700px){footer.ant-footer .ant-footer__main a{min-height:44px;display:flex;align-items:center;}footer.ant-footer .ant-footer__social-link{display:grid!important;}}
