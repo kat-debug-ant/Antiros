@@ -1,0 +1,61 @@
+/* Shared Antirōs navigation — isolated from the page-specific styles. */
+.ant-nav { --ant-gold:#e5c78d; --ant-ink:#f3ead9; position:sticky; top:0; z-index:90; display:block; padding:0; margin:0; border:0; border-bottom:1px solid #d5b97c35; background:#090e19f5; color:var(--ant-ink); font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif; box-shadow:0 6px 26px #0002; }
+.ant-nav *, .ant-search * { box-sizing:border-box; }
+.ant-nav [hidden], .ant-search [hidden] { display:none!important; }
+.ant-nav__bar { max-width:1600px; min-height:82px; margin:auto; padding:12px clamp(16px,3vw,48px); display:flex; align-items:center; gap:clamp(16px,2.1vw,34px); }
+.ant-nav__brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ant-gold); flex:none; }
+.ant-nav__brand-mark { width:42px; height:42px; border:1px solid #e5c78d66; transform:rotate(45deg); display:grid; place-items:center; border-radius:4px; }
+.ant-nav__brand-mark svg { width:30px; height:30px; transform:rotate(-45deg); stroke:currentColor; }
+.ant-nav__word { display:block; font:700 21px/1.1 Georgia,serif; letter-spacing:.13em; }
+.ant-nav__tag { display:block; font-size:9px; color:#b5a68d; letter-spacing:.16em; margin-top:5px; text-transform:uppercase; }
+.ant-nav__links { display:flex; flex:1; align-items:center; justify-content:center; gap:clamp(1px,.6vw,12px); position:static; }
+.ant-nav__group { position:relative; }
+.ant-nav__link, .ant-nav__trigger, .ant-nav__icon, .ant-nav__mobile { border:0; border-radius:5px; background:transparent; color:#e4d9c6; font:inherit; font-weight:550; letter-spacing:.025em; cursor:pointer; padding:11px 9px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; text-decoration:none; transition:background .16s,color .16s; }
+.ant-nav__link:hover,.ant-nav__trigger:hover,.ant-nav__icon:hover,.ant-nav__mobile:hover,.ant-nav__link[aria-current=page],.ant-nav__trigger.is-current,.ant-nav__trigger[aria-expanded=true] { color:var(--ant-gold); background:#e5c78d12; }
+.ant-nav__trigger.is-current,.ant-nav__link[aria-current=page] { box-shadow:inset 0 -2px var(--ant-gold); }
+.ant-nav__chevron { width:12px;height:12px; transition:transform .16s; }
+.ant-nav__trigger[aria-expanded=true] .ant-nav__chevron { transform:rotate(180deg); }
+.ant-nav__panel { position:absolute; top:calc(100% + 10px); left:0; min-width:242px; max-width:calc(100vw - 32px); padding:7px; background:#101827; border:1px solid #d5b97c44; border-radius:9px; box-shadow:0 15px 38px #0007; animation:ant-menu-in .16s ease-out; }
+.ant-nav__panel a,.ant-nav__pending { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:10px 12px; border-radius:5px; color:#e4d9c6; font-size:14px; text-decoration:none; text-align:left; }
+.ant-nav__panel a:hover,.ant-nav__panel a[aria-current=page] { color:var(--ant-gold); background:#e5c78d14; }
+.ant-nav__pending { color:#8d95a5; }
+.ant-nav__pending small { color:#9b8e76; font-size:10px; white-space:nowrap; }
+.ant-nav__tools { display:flex; align-items:center; gap:5px; margin-left:auto; }
+.ant-nav__icon,.ant-nav__mobile { justify-content:center; padding:10px; width:42px; height:42px; border:1px solid #d5b97c32; color:var(--ant-gold); }
+.ant-nav__icon svg,.ant-nav__mobile svg { width:20px; height:20px; flex:none; }
+.ant-nav__mobile { display:none; }
+.ant-nav :focus-visible,.ant-search :focus-visible { outline:2px solid #9be0d2; outline-offset:3px; }
+.ant-nav__language { padding:0 5px; font-size:11px; color:#b5a68d; white-space:nowrap; }
+.ant-nav__language strong { color:var(--ant-gold); font-weight:600; }
+.ant-search { position:fixed; inset:0; margin:auto; width:min(580px,calc(100% - 32px)); max-height:80dvh; padding:24px; color:#f3ead9; background:#101827; border:1px solid #d5b97c55; border-radius:12px; font:15px/1.5 system-ui,sans-serif; box-shadow:0 20px 70px #000a; }
+.ant-search::backdrop { background:#050811c9; }
+.ant-search__head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.ant-search__head h2 { font:400 25px/1.2 Georgia,serif; color:#e5c78d; margin:0; }
+.ant-search__close { background:none; color:#e5c78d; border:1px solid #d5b97c44; border-radius:6px; cursor:pointer; padding:6px 12px; font:20px/1 system-ui; }
+.ant-search input { width:100%; padding:13px; font:inherit; border:1px solid #d5b97c55; background:#080e19; color:#fff; border-radius:7px; }
+.ant-search__status { font-size:12px;color:#b8bdc8;margin:12px 0; }
+.ant-search__results { display:grid; gap:5px; overflow:auto; max-height:50dvh; }
+.ant-search__results a { display:flex; justify-content:space-between; align-items:center; padding:11px; color:#f3ead9; text-decoration:none; border-radius:5px; border:1px solid #ffffff0f; }
+.ant-search__results a:hover { background:#e5c78d14; color:#e5c78d; }
+.ant-search__results small { font-size:11px; color:#b5a68d; margin-left:12px; text-align:right; }
+@keyframes ant-menu-in { from {opacity:0;transform:translateY(-5px)} to {opacity:1;transform:translateY(0)} }
+@media (max-width:1180px) {
+ .ant-nav__bar { min-height:74px; gap:12px; }
+ .ant-nav__mobile { display:inline-flex; }
+ .ant-nav__links { display:none; position:absolute; top:100%; left:0; right:0; padding:12px 16px 18px; max-height:calc(100dvh - 74px); overflow:auto; background:#090e19; border-bottom:1px solid #d5b97c44; box-shadow:0 15px 30px #0005; }
+ .ant-nav__links.is-open { display:block; }
+ .ant-nav__group { width:100%; }
+ .ant-nav__link,.ant-nav__trigger { width:100%; padding:13px 10px; justify-content:space-between; }
+ .ant-nav__panel { position:static; min-width:0; max-width:none; width:100%; margin:0 0 8px; box-shadow:none; }
+}
+@media (max-width:520px) {
+ .ant-nav__bar { padding:10px 12px; min-height:66px; gap:8px; }
+ .ant-nav__brand { gap:8px; }
+ .ant-nav__brand-mark { width:27px;height:27px; }.ant-nav__brand-mark svg { width:21px;height:21px; }
+ .ant-nav__word { font-size:16px;letter-spacing:.08em; }.ant-nav__tag { display:none; }
+ .ant-nav__icon,.ant-nav__mobile { width:34px;height:37px;padding:7px; }.ant-nav__icon svg,.ant-nav__mobile svg { width:18px;height:18px; }
+ .ant-nav__tools { gap:3px; }.ant-nav__language { display:none; }
+ .ant-nav__links { max-height:calc(100dvh - 66px); }
+}
+@media(prefers-reduced-motion:reduce) { .ant-nav *, .ant-search * { animation:none!important;transition:none!important; } }
+html.embedded .ant-nav{display:none!important}

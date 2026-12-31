@@ -4,19 +4,6 @@
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const menuButton = document.getElementById('menuButton'), mainNav = document.getElementById('mainNav');
-
-    menuButton.addEventListener('click', () => {
-        const open = mainNav.classList.toggle('is-open');
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Zavřít nabídku' : 'Otevřít nabídku');
-    });
-
-    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Otevřít nabídku');
-    }));
     // Animated fantasy starfield background: entirely local, no external rendering libraries.
 
     const starsCanvas = document.getElementById('starCanvas'), sc = starsCanvas.getContext('2d');
