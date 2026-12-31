@@ -1381,17 +1381,6 @@ footer {
     opacity: .55;
     cursor: default
 }
-.hero::after {
-    content: '✧';
-    position: absolute;
-    right: 5%;
-    top: 8%;
-    font-size: 29px;
-    color: #e4c692;
-    opacity: .35;
-    text-shadow: 0 0 22px #e0bc81;
-    pointer-events: none
-}
 .biome-card {
     font-family: inherit;
     display: block;
