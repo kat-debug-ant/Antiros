@@ -1,14 +1,6 @@
 /* Antirōs — encyclopedia and home interactions. The background is handled by ant-background-v2.js. */
 (() => {
     'use strict';
-    const details=document.getElementById('solarDetails');
-    details?.addEventListener('toggle',()=>{
-        const host=document.getElementById('solarHost');
-        if(details.open && !host.querySelector('iframe')){
-            const f=document.createElement('iframe');f.src='tharkael-animace.html';
-            f.title='Soustava Thar’kael';f.loading='lazy';host.append(f);
-        } else if(!details.open) host.replaceChildren();
-    });
     // ===== Atlas, encyclopedia and 36 tribe detail pages =====
 
     const loreBiomes = [

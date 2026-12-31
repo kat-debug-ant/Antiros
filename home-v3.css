@@ -158,15 +158,15 @@
 }
 
 /* Home: cosmic welcome and plainly labelled shortcuts. */
-.landing-hero {min-height: min(660px,78vh);display:flex;align-items:end;padding:clamp(72px,12vh,130px) 0 42px;position:relative;}
+.landing-hero {min-height: min(660px,78vh);display:flex;align-items:center;padding:clamp(72px,9vh,105px) 0 42px;position:relative;}
 .landing-hero::before {background:linear-gradient(90deg,#050912b8,transparent 95%);inset:0;}
-.landing-inner {position:relative;display:block;}
-.landing-copy {max-width:680px;background:linear-gradient(90deg,#080e18d9,#080e1888,transparent);border-radius:8px;padding:24px;}
-.landing-copy h1 {font-size:clamp(4rem,10vw,8rem);line-height:1;letter-spacing:-.04em;}
+.landing-inner {position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:12px;}
+.landing-copy {min-width:0;max-width:680px;background:linear-gradient(90deg,#080e18d9,#080e1888,transparent);border-radius:8px;padding:24px;}
+.landing-copy h1 {font-size:clamp(3.75rem,7.3vw,7.4rem);line-height:1;letter-spacing:-.04em;}
 .landing-copy h1 span {font-size:clamp(1.05rem,3vw,2rem);letter-spacing:.08em;}
 .landing-copy p:not(.eyebrow) {font-size:clamp(1rem,2vw,1.2rem);line-height:1.55;max-width:520px;}
 .landing-facts {color:#e5c78d;font-size:.95rem!important;}
-.landing-hub,.landing-news,.landing-solar {margin-top:32px;margin-bottom:32px;}
+.landing-hub,.landing-news {margin-top:32px;margin-bottom:32px;}
 .landing-hub h2,.landing-news h2 {font:400 clamp(1.7rem,3.8vw,2.6rem)/1.2 Georgia,serif;color:#f1dfbf;margin:0 0 16px;}
 .landing-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
 .landing-card {display:flex;flex-direction:column;overflow:hidden;border:1px solid #d5b97c40;border-radius:10px;background:#0f1b2cec;text-decoration:none;color:#f4ede3;min-width:0;}
@@ -177,10 +177,12 @@
 .landing-card:hover {border-color:#e5c78d;}
 .landing-news {display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:24px;background:#142334e8;border:1px solid #d5b97c40;border-radius:12px;}
 .landing-news p {margin:0;color:#d2dde8;}
-.landing-news a,.landing-solar a {color:#e5c78d;text-decoration:underline;text-underline-offset:4px;}
-.landing-solar details {padding:18px;background:#0b1524e8;border:1px solid #d5b97c40;border-radius:10px;}
-.landing-solar summary {cursor:pointer;font-size:1.1rem;color:#ead0a1;padding:8px;}
-#solarHost iframe {display:block;width:100%;height:clamp(360px,62vw,650px);border:0;}
-@media(max-width:700px){.landing-hero{min-height:590px;padding:85px 0 25px}.landing-copy{padding:16px}.landing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.landing-card img{height:100px}.landing-card div{padding:12px}.landing-card strong{font-size:1rem}}
+.landing-news a {color:#e5c78d;text-decoration:underline;text-underline-offset:4px;}
+/* Original interactive planetary system, directly beside the welcome text. */
+.landing-orbit {align-self:center;min-width:0;}
+.landing-orbit iframe {display:block;width:100%;height:clamp(460px,48vw,750px);border:0;background:transparent;color-scheme:dark;}
+@media(max-width:960px){.landing-inner{grid-template-columns:1fr;gap:0}.landing-copy{margin-inline:auto;text-align:center}.landing-copy .actions{justify-content:center}.landing-copy p:not(.eyebrow){margin-inline:auto}.landing-orbit{width:min(100%,680px);margin-inline:auto}.landing-orbit iframe{height:clamp(350px,83vw,600px)}.landing-hero{min-height:0}}
+@media(max-width:400px){.landing-copy h1{font-size:clamp(2.8rem,13vw,4rem)}}
+@media(max-width:700px){.landing-hero{padding:85px 0 25px}.landing-copy{padding:16px}.landing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.landing-card img{height:100px}.landing-card div{padding:12px}.landing-card strong{font-size:1rem}}
 @media(max-width:340px){.landing-grid{grid-template-columns:1fr}}
 
