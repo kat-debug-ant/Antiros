@@ -450,3 +450,8 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 .achievement-item .achievement-xp {
     white-space: nowrap
 }
+
+/* Password visibility is an optional, accessible checkbox. */
+.account .auth-show-password {display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:8px;}
+.account .auth-show-password input {width:18px;height:18px;min-height:0;accent-color:var(--gold);flex:none;}
+#auth-retry {margin-top:12px;}

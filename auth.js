@@ -8,7 +8,7 @@
 
     const page = document.body.dataset.page;
 
-    const callback = 'https://kat-debug-ant.github.io/Antiros/ucet.html';
+    const callback = new URL('ucet.html', location.href).href; // Canonical page on the current deployment.
 
     const message = (text, error = false) => {
 
@@ -35,6 +35,10 @@
 
         if (code === 'email_address_not_authorized' || /email address not authorized/i.test(err?.message || '')) return 'Na tuto adresu zatím nelze odeslat ověřovací e-mail.';
 
+        if (code === 'email_provider_disabled') return 'Přihlášení e-mailem není momentálně povolené.';
+        if (code === 'user_banned') return 'Přístup k účtu je omezený. Kontaktuj podporu.';
+        if (err?.name === 'AuthRetryableFetchError' || err?.name === 'TypeError' || err?.status === 0 || err?.status >= 502) return 'Přihlašovací služba neodpovídá. Zkontroluj připojení a zkus to později.';
+        if (code === 'unexpected_failure' || /smtp|sending (?:recovery|confirmation) email/i.test(err?.message || '')) return 'Přihlašovací služba nedokončila požadavek. Pokud se to opakuje, kontaktuj podporu.';
         if (code === 'signup_disabled') return 'Registrace nyní není dostupná.';
 
         if (code === 'otp_expired') return 'Platnost odkazu vypršela. Vyžádej si nový.';
@@ -50,6 +54,7 @@
     if (!client) {
         doneLoading();
         message('Přihlašovací službu se nepodařilo načíst. Obnov stránku.', true);
+        if ($('auth-retry')) $('auth-retry').hidden = false;
         return;
     }
 
@@ -63,16 +68,22 @@
 
         const initialQuery = new URLSearchParams(location.search);
 
-        const callbackError = initialHash.get('error') || initialHash.get('error_code') || initialQuery.get('error') || initialQuery.get('error_code');
+        const callbackError = window.antAuthCallback?.error || initialHash.get('error') || initialHash.get('error_code') || initialQuery.get('error') || initialQuery.get('error_code');
 
-        recovery = initialHash.get('type') === 'recovery';
+        recovery = !callbackError && Boolean(window.antAuthCallback?.recovery || (initialHash.get('type') === 'recovery' && initialHash.has('access_token') && initialHash.has('refresh_token')));
         // Keep recovery intent across refreshes until the password is changed or the user signs out.
 
         const recoveryKey = 'ant-recovery-v1';
 
         try {
-            if (recovery) sessionStorage.setItem(recoveryKey, '1'); else recovery = sessionStorage.getItem(recoveryKey) === '1';
+            if (callbackError) sessionStorage.removeItem(recoveryKey);
+            else if (!recovery) recovery = sessionStorage.getItem(recoveryKey) === '1';
         } catch (_) { }
+
+        const buttonLabels = {
+            login: 'Přihlásit se', register: 'Vytvořit účet',
+            forgot: 'Odeslat odkaz', change: 'Uložit nové heslo'
+        };
 
         function setMode(next) {
 
@@ -100,6 +111,12 @@
             $('confirm-password').disabled = !(register || change);
 
             $('register-note').hidden = !register;
+            $('forgot-note').hidden = !reset;
+            $('change-note').hidden = !change;
+            $('password-label').textContent = change ? 'Nové heslo' : 'Heslo';
+            $('password').type = 'password';
+            $('confirm-password').type = 'password';
+            $('show-password').checked = false;
             $('forgot').hidden = next !== 'login';
 
             $('back-login').hidden = !reset;
@@ -112,12 +129,7 @@
                 change: 'Nové heslo'
             }[next];
 
-            $('submit-auth').textContent = {
-                login: 'Přihlásit se',
-                register: 'Vytvořit účet',
-                forgot: 'Odeslat odkaz',
-                change: 'Uložit nové heslo'
-            }[next];
+            $('submit-auth').textContent = buttonLabels[next];
 
             document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === next)));
 
@@ -134,11 +146,17 @@
         }));
 
         $('forgot').addEventListener('click', () => {
-            if (!busy) setMode('forgot');
+            if (!busy) { setMode('forgot'); $('email').focus(); }
         });
 
         $('back-login').addEventListener('click', () => {
-            if (!busy) setMode('login');
+            if (!busy) { setMode('login'); $('email').focus(); }
+        });
+
+        $('show-password').addEventListener('change', () => {
+            const type = $('show-password').checked ? 'text' : 'password';
+            $('password').type = type;
+            $('confirm-password').type = type;
         });
 
         $('auth-form').addEventListener('submit', async e => {
@@ -155,7 +173,12 @@
 
             busy = true;
             $('submit-auth').disabled = true;
-            message('');
+            $('auth-form').setAttribute('aria-busy', 'true');
+            $('submit-auth').textContent = mode === 'forgot' ? 'Odesílám odkaz…' : 'Zpracovávám…';
+            message(mode === 'forgot' ? 'Odesílám požadavek na obnovu hesla…' : 'Zpracovávám požadavek…');
+            const slowTimer = setTimeout(() => {
+                if (busy) message('Odpověď trvá déle než obvykle. Počkej prosím, požadavek stále zpracováváme.');
+            }, 12000);
 
             try {
 
@@ -184,6 +207,7 @@
                         password
                     });
                     if (res.error) throw res.error;
+                    if (!res.data?.session) throw new Error('Missing session');
                     goProfile();
 
                 } else if (mode === 'forgot') {
@@ -191,7 +215,7 @@
                     res = await client.auth.resetPasswordForEmail(email, { redirectTo: callback });
                     if (res.error) throw res.error;
 
-                    message('Pokud účet existuje, obdržíš odkaz pro nastavení nového hesla.');
+                    message('Požadavek byl přijat. Pokud účet existuje, přijde ti e-mail s odkazem pro nové heslo. Zkontroluj i spam a hromadnou poštu.');
 
                 } else if (mode === 'change') {
 
@@ -210,8 +234,11 @@
             } catch (err) {
                 message(friendly(err), true);
             } finally {
+                clearTimeout(slowTimer);
                 busy = false;
+                $('auth-form').setAttribute('aria-busy', 'false');
                 $('submit-auth').disabled = false;
+                $('submit-auth').textContent = buttonLabels[mode];
             }
 
         });
@@ -219,7 +246,7 @@
 
         client.auth.onAuthStateChange((event, session) => {
 
-            if (event === 'PASSWORD_RECOVERY') {
+            if (event === 'PASSWORD_RECOVERY' && session) {
 
                 recovery = true;
                 try {
@@ -249,6 +276,7 @@
                 if (error) throw error;
 
                 if (data.session && recovery && !callbackError) {
+                    try { sessionStorage.setItem(recoveryKey, '1'); } catch (_) {}
                     setMode('change');
                     $('auth-content').hidden = false;
                 }
@@ -262,9 +290,9 @@
                         sessionStorage.removeItem(recoveryKey);
                     } catch (_) { }
                     ;
-                    setMode('login');
+                    setMode(callbackError ? 'forgot' : 'login');
                     $('auth-content').hidden = false;
-                    if (callbackError) message('Ověřovací odkaz je neplatný nebo již vypršel. Zkus se přihlásit či požádat o nový odkaz.', true);
+                    if (callbackError) message('Ověřovací odkaz je neplatný nebo již vypršel. Vyžádej si nový odkaz nebo se vrať k přihlášení.', true);
                 }
 
             } catch (err) {

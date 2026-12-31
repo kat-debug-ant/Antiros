@@ -7,12 +7,12 @@
         <meta name="robots" content="noindex">
         <title>Můj účet | ANTIRŌS</title>
         <link rel="icon" href="favicon.svg">
-        <link rel="stylesheet" href="account.css">
+        <link rel="stylesheet" href="account.css?v=auth2">
         <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-        <script defer src="supabase-config.js"></script>
-        <script defer src="auth.js"></script>
+        <script defer src="supabase-config.js?v=auth2"></script>
+        <script defer src="auth.js?v=auth2"></script>
     <link rel="stylesheet" href="navigation.css?v=author1">
-<script defer src="language.js?v=footer2"></script>
+<script defer src="language.js?v=auth2"></script>
 <script defer src="navigation.js?v=author1"></script>
 <link rel="stylesheet" href="footer.css?v=2">
 <script defer src="author-config.js?v=3"></script>
@@ -45,10 +45,13 @@
                     <h2 id="form-title">Přihlášení</h2>
                     <form id="auth-form">
                         <div id="email-field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
-                        <div id="password-field"><label for="password">Heslo</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></div>
+                        <div id="password-field"><label for="password" id="password-label">Heslo</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><label class="auth-show-password"><input type="checkbox" id="show-password"> Zobrazit heslo</label></div>
                         <div id="confirm-field" hidden><label for="confirm-password">Heslo znovu</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"></div>
+                        <p class="muted" id="forgot-note" hidden>Zadej e-mail, se kterým ses registroval/a. Pošleme ti odkaz pro nové heslo, pokud účet existuje.</p>
+                        <p class="muted" id="change-note" hidden>Zvol nové heslo s alespoň 8 znaky a zadej ho dvakrát.</p>
                         <p class="muted" id="register-note" hidden>Pro registraci použij alespoň 8 znaků. Účet ověříš prostřednictvím e-mailu.</p><button class="primary" id="submit-auth" type="submit">Přihlásit se</button></form><button class="text-button" id="forgot" type="button">Zapomenuté heslo?</button><button class="text-button" id="back-login" type="button" hidden>Zpět k přihlášení</button></div>
-                <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+                <p id="message" class="message" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+                <a class="action" href="ucet.html" id="auth-retry" hidden>Zkusit znovu</a>
             </section>
         </main>
         <footer class="ant-footer">
