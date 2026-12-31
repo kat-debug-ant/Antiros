@@ -43,7 +43,7 @@
     const scene = document.createElement('div');
     scene.id = 'ant-bg-scene'; scene.setAttribute('aria-hidden','true');
     for (const [k,v] of Object.entries({'--ant-base':base,'--ant-glow':glow,'--ant-glow2':glow2})) scene.style.setProperty(k,v);
-    for (const name of ['land','nebula',...(isHome?['nebula-alt']:[]),'mist','shade']) { const el = document.createElement('div'); el.className = 'ant-'+name; scene.append(el); }
+    for (const name of ['land','nebula',...(isHome?['nebula-alt','nebula-third','nebula-fourth','nebula-fifth']:[]),'mist','shade']) { const el = document.createElement('div'); el.className = 'ant-'+name; scene.append(el); }
     const canvas = document.createElement('canvas'); scene.append(canvas);
     if (!isHome && Object.prototype.hasOwnProperty.call(tribes,theme)) { const url = new URL(theme+'.webp',root).href; const img = new Image(); img.onload = () => scene.style.setProperty('--ant-image',`url("${url}")`); img.src = url; }
     const body = document.body;
@@ -55,7 +55,7 @@ body.ant-bg-active { isolation: isolate; background: #070b14; }
 body.ant-bg-active::before { display: none; }
 body.ant-bg-active #starCanvas { visibility: hidden; }
 #ant-bg-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--ant-base); }
-#ant-bg-scene .ant-land, #ant-bg-scene .ant-nebula-alt, #ant-bg-scene .ant-nebula, #ant-bg-scene .ant-mist, #ant-bg-scene .ant-shade { position: absolute; inset: -5%; }
+#ant-bg-scene .ant-land, #ant-bg-scene .ant-nebula-alt, #ant-bg-scene .ant-nebula-third, #ant-bg-scene .ant-nebula-fourth, #ant-bg-scene .ant-nebula-fifth, #ant-bg-scene .ant-nebula, #ant-bg-scene .ant-mist, #ant-bg-scene .ant-shade { position: absolute; inset: -5%; }
 .ant-land { background: var(--ant-image, none) center / cover no-repeat; transform: translate3d(var(--ant-x,0px),var(--ant-y,0px),0) scale(1.05); transition: transform .6s ease-out; opacity: .76; }
 .ant-nebula { background: radial-gradient(ellipse at 18% 72%,var(--ant-glow2),transparent 55%), radial-gradient(ellipse at 76% 18%,var(--ant-glow),transparent 52%), radial-gradient(ellipse at 45% 45%,var(--ant-glow2),transparent 68%); animation: ant-nebula 34s ease-in-out infinite alternate; }
 .ant-mist { background: radial-gradient(ellipse at 25% 80%,var(--ant-glow),transparent 50%), radial-gradient(ellipse at 80% 75%,var(--ant-glow2),transparent 46%); opacity: .26; animation: ant-mist 27s ease-in-out infinite alternate; }
@@ -88,14 +88,32 @@ body.ant-bg-active #ant-bg-scene .ant-nebula { opacity: .62; }
 body[data-ant-theme="galaxy"] #ant-bg-scene .ant-nebula { opacity: 1; background: radial-gradient(ellipse at 18% 72%,#643d9f99,transparent 58%),radial-gradient(ellipse at 77% 22%,#277fac88,transparent 52%),radial-gradient(ellipse at 48% 48%,#59449866,transparent 62%),radial-gradient(ellipse at 30% 20%,#123b6a99,transparent 52%); }
 body.ant-bg-active #ant-bg-scene .ant-shade { background: linear-gradient(180deg,#04081044,#04081077 45%,#040810a0),radial-gradient(ellipse at center,transparent 15%,#03060d77 100%); }
 body[data-ant-theme="galaxy"] #ant-bg-scene .ant-shade { background: radial-gradient(ellipse at center,transparent,#03050b66); }
-/* Home only: the sky changes, never the landscape. */
+/* Home only — independent CSS timeline. The first change begins after 3s;
+   a different sky is fully visible every 8s, without JS timer resets. */
 body[data-ant-home] #ant-bg-scene .ant-nebula,
-body[data-ant-home] #ant-bg-scene .ant-nebula-alt {
-  opacity: 1;
-  transition: opacity 5s ease-in-out;
-  animation: ant-nebula 34s ease-in-out infinite alternate;
+body[data-ant-home] #ant-bg-scene .ant-nebula-alt,
+body[data-ant-home] #ant-bg-scene .ant-nebula-third,
+body[data-ant-home] #ant-bg-scene .ant-nebula-fourth,
+body[data-ant-home] #ant-bg-scene .ant-nebula-fifth {
+  opacity:0;
+  animation:ant-sky-crossfade 40s ease-in-out infinite,ant-nebula 34s ease-in-out infinite alternate;
+  background-size:cover;
 }
-body[data-ant-home] #ant-bg-scene .ant-nebula-alt { opacity: 0; animation-direction: alternate-reverse; }
+body[data-ant-home] #ant-bg-scene .ant-nebula {opacity:1;animation-delay:-5s,0s;}
+body[data-ant-home] #ant-bg-scene .ant-nebula-alt {animation-delay:-37s,-6s;}
+body[data-ant-home] #ant-bg-scene .ant-nebula-third {animation-delay:-29s,-12s;}
+body[data-ant-home] #ant-bg-scene .ant-nebula-fourth {animation-delay:-21s,-18s;}
+body[data-ant-home] #ant-bg-scene .ant-nebula-fifth {animation-delay:-13s,-24s;}
+@keyframes ant-sky-crossfade {
+  0%,27.5%,100% {opacity:0;}
+  7.5%,20% {opacity:1;}
+}
+/* With animations switched off, the original sky remains readable and still. */
+body.ant-bg-off[data-ant-home] #ant-bg-scene .ant-nebula {opacity:1;}
+body.ant-bg-off[data-ant-home] #ant-bg-scene .ant-nebula-alt,
+body.ant-bg-off[data-ant-home] #ant-bg-scene .ant-nebula-third,
+body.ant-bg-off[data-ant-home] #ant-bg-scene .ant-nebula-fourth,
+body.ant-bg-off[data-ant-home] #ant-bg-scene .ant-nebula-fifth {opacity:0;}
 body[data-ant-home] #ant-bg-scene .ant-mist { opacity: .14; }
 body[data-ant-home] #ant-bg-scene .ant-land { display:none; }
 
@@ -156,34 +174,22 @@ body[data-ant-home] #ant-bg-scene .ant-land { display:none; }
       ctx.globalAlpha=1;
     }
     function tick(now){frame=0;if(disabled||reduced.matches||document.hidden)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;draw(now,dt,true);frame=requestAnimationFrame(tick);}
-    function sync(){const off=disabled||reduced.matches;body.classList.toggle('ant-bg-off',off);const en=english();toggle.textContent=en?(off?'Background animation: off':'Background animation: on'):(off?'Animace pozadí: vypnuto':'Animace pozadí: zapnuto');toggle.setAttribute('aria-pressed',String(!off));toggle.setAttribute('aria-label',en?'Background animation':'Animace pozadí');toggle.disabled=reduced.matches;toggle.title=reduced.matches?(en?'Follows your device’s reduced motion setting.':'Respektuje nastavení omezení pohybu zařízení.'):'';if(frame)cancelAnimationFrame(frame);frame=0;last=0;scene.style.removeProperty('--ant-x');scene.style.removeProperty('--ant-y');if(off||document.hidden)draw(0,0,false);else frame=requestAnimationFrame(tick);syncRotation();}
-    const skies = [
-      ['18% 72%','#643d9f99','77% 22%','#277fac88','30% 20%','#123b6a99'],
-      ['68% 52%','#246b9e99','23% 30%','#3250a088','72% 85%','#36558b77'],
-      ['70% 22%','#86388a99','25% 80%','#3a2f9488','45% 45%','#4d2e8b77'],
-      ['25% 38%','#226c8099','78% 68%','#2e569188','60% 20%','#3d347a77'],
-      ['74% 60%','#66548c99','30% 18%','#8f514d66','48% 80%','#254e8f88']
-    ];
-    let skyIndex=0, skyLayer=0, rotation=0;
-    const clouds=[scene.querySelector('.ant-nebula'),scene.querySelector('.ant-nebula-alt')];
-    function skyGradient(i){
-      const [a,b,c,d,e,f]=skies[i];
-      return `radial-gradient(ellipse at ${a},${b},transparent 58%),radial-gradient(ellipse at ${c},${d},transparent 55%),radial-gradient(ellipse at ${e},${f},transparent 62%),radial-gradient(ellipse at 48% 48%,#59449844,transparent 65%)`;
-    }
-    function rotateSky(){
-      skyIndex=(skyIndex+1)%skies.length;
-      const next=1-skyLayer;
-      clouds[next].style.background=skyGradient(skyIndex);
-      clouds[next].style.opacity='1'; clouds[skyLayer].style.opacity='0';
-      skyLayer=next;
-    }
-    function syncRotation(){
-      clearInterval(rotation);
-      if(isHome && !disabled && !reduced.matches && !document.hidden)rotation=setInterval(rotateSky,18000);
-    }
+    function sync(){const off=disabled||reduced.matches;body.classList.toggle('ant-bg-off',off);const en=english();toggle.textContent=en?(off?'Background animation: off':'Background animation: on'):(off?'Animace pozadí: vypnuto':'Animace pozadí: zapnuto');toggle.setAttribute('aria-pressed',String(!off));toggle.setAttribute('aria-label',en?'Background animation':'Animace pozadí');toggle.disabled=reduced.matches;toggle.title=reduced.matches?(en?'Follows your device’s reduced motion setting.':'Respektuje nastavení omezení pohybu zařízení.'):'';if(frame)cancelAnimationFrame(frame);frame=0;last=0;scene.style.removeProperty('--ant-x');scene.style.removeProperty('--ant-y');if(off||document.hidden)draw(0,0,false);else frame=requestAnimationFrame(tick);}
     if(isHome){
-      clouds[0].style.background=skyGradient(0);
-      clouds[1].style.background=skyGradient(1);
+      const skies=[
+        // Original purple and blue.
+        'radial-gradient(ellipse at 18% 72%,#643d9f99,transparent 58%),radial-gradient(ellipse at 77% 22%,#277fac88,transparent 55%),radial-gradient(ellipse at 30% 20%,#123b6a99,transparent 62%),radial-gradient(ellipse at 48% 48%,#59449844,transparent 65%)',
+        // Sapphire and luminous icy blue.
+        'radial-gradient(ellipse at 79% 35%,#287dccbb,transparent 49%),radial-gradient(ellipse at 56% 68%,#349dba99,transparent 49%),radial-gradient(ellipse at 18% 27%,#243f9e99,transparent 54%),radial-gradient(ellipse at 82% 65%,#8ac8e844,transparent 24%)',
+        // Violet and soft magenta.
+        'radial-gradient(ellipse at 73% 27%,#a749a7bb,transparent 54%),radial-gradient(ellipse at 35% 78%,#7536b6aa,transparent 57%),radial-gradient(ellipse at 88% 55%,#c97cab66,transparent 36%),radial-gradient(ellipse at 20% 28%,#32218199,transparent 56%)',
+        // Deep teal with a turquoise veil.
+        'radial-gradient(ellipse at 83% 63%,#158c91bb,transparent 52%),radial-gradient(ellipse at 33% 21%,#2b8a8399,transparent 54%),radial-gradient(ellipse at 52% 85%,#236f9f99,transparent 49%),radial-gradient(ellipse at 70% 22%,#72c6aa44,transparent 28%)',
+        // Muted rose and amber, still against a dark night sky.
+        'radial-gradient(ellipse at 75% 38%,#ae654a99,transparent 52%),radial-gradient(ellipse at 53% 72%,#843b7799,transparent 57%),radial-gradient(ellipse at 89% 19%,#c8915e66,transparent 31%),radial-gradient(ellipse at 24% 17%,#343a8799,transparent 56%)'
+      ];
+      const names=['nebula','nebula-alt','nebula-third','nebula-fourth','nebula-fifth'];
+      names.forEach((name,i)=>{scene.querySelector('.ant-'+name).style.background=skies[i];});
     }
     toggle.addEventListener('click' ,()=>{disabled=!disabled;try{localStorage.setItem('ant-bg-motion',disabled?'off':'on');}catch(_){}sync();});
     if (reduced.addEventListener) reduced.addEventListener('change',sync); else if (reduced.addListener) reduced.addListener(sync);document.addEventListener('visibilitychange',sync);
