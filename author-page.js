@@ -15,6 +15,14 @@
       portrait.src=config.portrait;
     }
   }
+  const signature=document.querySelector('[data-author-signature]');
+  const signatureFallback=document.querySelector('[data-author-signature-fallback]');
+  if (signature && config.signature) {
+    signature.alt=english ? 'Author signature of '+name : 'Autorský podpis – '+name;
+    signature.addEventListener('load',()=>{signature.hidden=false;if(signatureFallback)signatureFallback.hidden=true;});
+    signature.addEventListener('error',()=>{signature.hidden=true;if(signatureFallback)signatureFallback.hidden=false;});
+    signature.src=config.signature;
+  }
   document.title=(english?'About the Creator – ':'O autorce – ')+name+' | ANTIRŌS';
   const socialList = document.getElementById('author-socials');
   if (socialList) {

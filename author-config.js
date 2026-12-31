@@ -2,6 +2,7 @@
 window.AntAuthor = Object.freeze({
   name: "Kira Arlette Thorne",
   portrait: "author-avatar.webp",
+  signature: "author-signature.png",
   socials: [
     {"platform": "Twitch", "handle": "Whisperkira", "url": "https://www.twitch.tv/whisperkira"},
     {"platform": "Instagram", "handle": "antiros.world", "url": "https://www.instagram.com/antiros.world?cnvx=emx6bHprMWxtMG9u"},
