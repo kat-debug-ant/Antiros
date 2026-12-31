@@ -15,10 +15,13 @@
         <script defer="" src="auth.js"></script>
         <script defer src="favorites.js?v=en1"></script>
     <link rel="stylesheet" href="navigation.css?v=author1">
-<script defer src="language.js?v=author1"></script>
+<script defer src="language.js?v=footer1"></script>
 <script defer src="navigation.js?v=author1"></script>
+<link rel="stylesheet" href="footer.css?v=1">
+<script defer src="author-config.js?v=3"></script>
+<script defer src="footer.js?v=1"></script>
 </head>
-    <body class="account" data-page="profile">
+    <body id="top" class="account" data-page="profile">
         <header class="ant-nav">
  <div class="ant-nav__bar">
   <a class="ant-nav__brand" href="index.html" aria-label="Antirōs – domovská stránka"><span class="ant-nav__brand-mark"><svg aria-hidden="true" fill="none" viewBox="0 0 32 32"><path d="M16 2 22 13 30 16 22 19 16 30 10 19 2 16 10 13 16 2Z" stroke-width="1.2"/><circle cx="16" cy="16" r="3.5" stroke-width="1"/></svg></span><span><span class="ant-nav__word">ANTIRŌS</span><span class="ant-nav__tag">Svět pod dvěma slunci</span></span></a>
@@ -82,7 +85,36 @@
             <p aria-live="polite" class="message" hidden="" id="message" role="status"></p>
             <p><a hidden="" href="ucet.html" id="return-login">Zpět k přihlášení</a></p>
         </main>
-        <footer class="account-footer">© 2026 Antirōs · Svět pod dvěma slunci<div class="ant-author-footer-link"><a href="autorka.html">O autorce</a></div></footer>
+        <footer class="ant-footer">
+  <div class="ant-footer__inner">
+    <div class="ant-footer__main">
+      <section class="ant-footer__brand-section">
+        <a class="ant-footer__brand" href="index.html">ANTIRŌS</a>
+        <p>Autorský fantasy svět pod dvěma slunci. Objevujte jeho přírodu, obyvatele, příběhy a tajemství.</p>
+        <a class="ant-footer__contact" href="autorka.html#socialni-site">Kontakt a spolupráce <span aria-hidden="true">→</span></a>
+      </section>
+      <section>
+        <h2>Objevujte svět</h2>
+        <ul><li><a href="vesmir.html">Vesmír</a></li><li><a href="atlas.html">Interaktivní atlas</a></li><li><a href="biomy-index.html">12 biomů</a></li><li><a href="kmeny-index.html">36 kmenů</a></li><li><a href="bestiar.html">Bestiář</a></li><li><a href="nyvare.html">Slovník Nyvarë</a></li><li><a href="kalendar.html">Kalendář</a></li></ul>
+      </section>
+      <section>
+        <h2>Komunita a projekt</h2>
+        <ul><li><a href="autorka.html">O autorce</a></li><li><a href="kmenovy-test.html">Kmenový test</a></li><li><a href="ucet.html">Můj účet</a></li><li><a href="profil.html">Můj profil Ayru</a></li><li><a href="eshop.html">E-shop</a></li><li><a href="autorka.html#socialni-site" data-footer-discord>Discord</a></li></ul>
+      </section>
+      <section class="ant-footer__social">
+        <h2>Sledujte Antirōs</h2>
+        <ul class="ant-footer__social-list" data-footer-socials></ul>
+        <p data-footer-social-fallback><a href="autorka.html#socialni-site">Sociální sítě</a></p>
+      </section>
+    </div>
+    <div class="ant-footer__bottom">
+      <p>© <span data-footer-year data-no-translate>2026</span> Antirōs · <a class="ant-footer__author" href="autorka.html" data-footer-author data-no-translate>Kira Arlette Thorne</a></p>
+      <p>Všechna práva vyhrazena.</p>
+      <a href="#top" class="ant-footer__up">Nahoru ↑</a>
+    </div>
+    
+  </div>
+</footer>
         <noscript>Pro přihlášení je potřeba povolit JavaScript.</noscript>
     </body>
 </html>

@@ -1,0 +1,61 @@
+/* Antirōs — shared, responsive site footer, independent of page-specific styles. */
+footer.ant-footer {
+  color: #d7dce5; background: #080e19f5; border-top: 1px solid #d5b97c40;
+  padding: clamp(34px,5vw,62px) 0 18px; margin: 0; text-align: left;
+  font: 14px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+footer.ant-footer * { box-sizing: border-box; }
+footer.ant-footer .ant-footer__inner { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+footer.ant-footer .ant-footer__main {
+  display: grid; grid-template-columns: minmax(0,1.3fr) repeat(2,minmax(0,.8fr)) minmax(0,1.05fr);
+  gap: clamp(20px,4vw,48px); align-items: start;
+}
+footer.ant-footer .ant-footer__brand { color: #e5c78d; font: 600 clamp(1.7rem,3vw,2.1rem)/1.2 Georgia,serif; letter-spacing: .15em; display: inline-block; margin-bottom: 12px; }
+footer.ant-footer p { margin: 0 0 12px; color: #aeb8ca; font: inherit; max-width: 290px; }
+footer.ant-footer h2 { color: #ead9b9; font: 600 .9rem/1.35 system-ui,sans-serif; margin: 0 0 13px; letter-spacing: .015em; }
+footer.ant-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+footer.ant-footer li { margin: 0; padding: 0; line-height: 1.5; }
+footer.ant-footer a { color: #bfc9d7; text-decoration: none; overflow-wrap: anywhere; }
+footer.ant-footer a:hover { color: #e5c78d; text-decoration: underline; text-underline-offset: 3px; }
+footer.ant-footer a:focus-visible { outline: 2px solid #8edfd4; outline-offset: 4px; border-radius: 2px; }
+footer.ant-footer .ant-footer__brand, footer.ant-footer .ant-footer__contact { color: #e5c78d; }
+footer.ant-footer .ant-footer__contact {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 13px; margin-top: 5px;
+  min-height: 42px; border: 1px solid #d5b97c55; border-radius: 6px; background: #e5c78d0b;
+  font-weight: 600; font-size: .85rem;
+}
+footer.ant-footer .ant-footer__social-link {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 8px; align-items: center;
+  padding: 7px 10px; border: 1px solid #d5b97c22; border-radius: 5px; background: #121b2c;
+}
+footer.ant-footer .ant-footer__social-link:hover { border-color: #d5b97c66; text-decoration: none; }
+footer.ant-footer .ant-footer__social-name { color: #e5d6be; font-weight: 600; font-size: .82rem; }
+footer.ant-footer .ant-footer__social-handle { grid-column: 1; grid-row: 2; color: #a5b1c4; font-size: .72rem; white-space: normal; }
+footer.ant-footer .ant-footer__external { grid-column: 2; grid-row: 1/3; color: #cbb084; font-size: .92rem; }
+footer.ant-footer .ant-footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  margin-top: 30px; border-top: 1px solid #d5b97c26; padding-top: 19px;
+  color: #aeb8cb; font-size: .78rem;
+}
+footer.ant-footer .ant-footer__bottom p { margin: 0; max-width: none; font-size: inherit; }
+footer.ant-footer .ant-footer__bottom .ant-footer__author { color: #ddc69b; }
+footer.ant-footer .ant-footer__atlas-note { padding-top: 12px; color: #aeb8cb; font-size: .73rem; }
+footer.ant-footer .ant-bg-settings { padding-top: 15px; }
+html.embedded footer.ant-footer { display: none !important; }
+@media (max-width: 900px) {
+  footer.ant-footer .ant-footer__main { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 26px 26px; }
+}
+@media (max-width: 500px) {
+  footer.ant-footer .ant-footer__inner { width: calc(100% - 32px); }
+  footer.ant-footer .ant-footer__main { gap: 23px 15px; }
+  footer.ant-footer .ant-footer__brand-section,footer.ant-footer .ant-footer__social { grid-column: 1/-1; }
+  footer.ant-footer .ant-footer__social ul { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+  footer.ant-footer .ant-footer__main ul:not(.ant-footer__social-list) a { display: inline-block; padding-block: 4px; }
+  footer.ant-footer .ant-footer__bottom { flex-direction: column; align-items: flex-start; }
+  footer.ant-footer p { max-width: none; }
+}
+@media (max-width: 350px) {
+  footer.ant-footer .ant-footer__social ul { grid-template-columns: 1fr; }
+}
+
+footer.ant-footer [hidden] { display: none !important; }
