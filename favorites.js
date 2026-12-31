@@ -2670,7 +2670,7 @@
 
         const norm = s => s.normalize('NFC').toLocaleLowerCase('cs');
         const q = norm(query.trim());
-        const found = [...saved].map(k => byKey.get(k)).filter(Boolean).filter(i => (filter === 'all' || i.category === filter) && norm(i.title + ' ' + (i.meaning || '')).includes(q)).sort((a, b) => a.category.localeCompare(b.category, 'cs') || a.title.localeCompare(b.title, 'cs'));
+        const found = [...saved].map(k => byKey.get(k)).filter(Boolean).filter(i => (filter === 'all' || i.category === filter) && norm(window.AntI18n?.search([i.title,i.meaning || '']) || i.title + ' ' + (i.meaning || '')).includes(q)).sort((a, b) => a.category.localeCompare(b.category, 'cs') || a.title.localeCompare(b.title, 'cs'));
 
         status.textContent = found.length ? '' : saved.size ? 'Žádná položka neodpovídá filtru.' : 'Zatím nemáš žádné oblíbené položky. Prozkoumej svět a přidej si své první srdíčko.';
 
@@ -2714,7 +2714,7 @@
 
         if (page === 'nyvare.html') for (const r of document.querySelectorAll('.word-row')) {
             const name = r.querySelector('td')?.textContent.trim();
-            const item = entries.find(x => x.title === name);
+            const item = entries.find(x => (x.title === name || window.AntI18n?.t(x.title) === name));
             if (item) {
                 r.id = item.anchor;
                 attach(r.querySelector('td'), item, true);
@@ -2748,8 +2748,8 @@
                 const id = new URLSearchParams(location.search).get('produkt');
                 const name = h.textContent.trim();
                 const exact = byKey.get('product:' + id);
-                const matches = entries.filter(x => x.title === name);
-                const item = exact?.title === name ? exact : matches.length === 1 ? matches[0] : null;
+                const matches = entries.filter(x => (x.title === name || window.AntI18n?.t(x.title) === name));
+                const item = (exact?.title === name || (exact && window.AntI18n?.t(exact.title) === name)) ? exact : matches.length === 1 ? matches[0] : null;
                 if (item) attach(h.parentElement, item);
             }
 

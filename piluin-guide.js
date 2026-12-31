@@ -203,15 +203,15 @@
 
         message(raw, 'user');
 
-        const budgetMatch = q.match(/(?:do|max(?:imalne)?|pod|rozpocet)\s*(\d[\d\s]*)\s*(?:kc|korun)?/);
+        const budgetMatch = q.match(/(?:do|max(?:imalne)?|pod|rozpocet|under|up to|budget)\s*(\d[\d\s]*)\s*(?:kc|korun|czk)?/);
 
         const budget = budgetMatch ? Number(budgetMatch[1].replace(/\s/g, '')) : null;
 
         const exactTheme = [...biomes.map(b => b.name), ...biomes.flatMap(b => b.tribes), 'Nyvarë', 'Thar’kael', 'Ayru'].find(t => new RegExp('(?:^|\\s)' + norm(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|\\s|[?.!,])').test(q));
 
-        const cat = categories.find(c => q.includes(norm(c.name))) || categories.find(c => (words[c.id] || []).some(w => q.includes(w)));
+        const cat = categories.find(c => q.includes(norm(c.name)) || q.includes(norm(window.AntI18n?.t(c.name) || c.name))) || categories.find(c => (words[c.id] || []).some(w => q.includes(w)));
 
-        if (/(dostup|objedn|platb|zaplat|koupit|nakoup|skladem|doruc|doprav|odesl|vracen)/.test(q) && !(/kosik/.test(q))) {
+        if (/(dostup|objedn|platb|zaplat|koupit|nakoup|skladem|doruc|doprav|odesl|vracen|availab|order|payment|buy|shipping|delivery|return)/.test(q) && !(/kosik|cart/.test(q))) {
 
             message('Zatím připravujeme všechny produkty a nelze je objednat. Ceny jsou orientační, doprava ani platby ještě nejsou propojené. Ukázkový košík si ale můžeš bezpečně vyzkoušet.');
 
@@ -223,25 +223,25 @@
 
         }
 
-        if (/kosik/.test(q)) {
+        if (/kosik|cart/.test(q)) {
             message('Tudy do ukázkového košíku. Nic se skutečně neobjedná ani nezaplatí.');
             buttons([['▱ Otevřít košík', () => action(guide.showCart)]]);
             return;
         }
 
-        if (/leden|ledn|2027|prvni.*produkt/.test(q)) {
+        if (/leden|ledn|2027|prvni.*produkt|january/.test(q)) {
             message('Na leden 2027 plánujeme první digitální kolekci: emotikony Piluina, tapety, slovník Nyvarë, kartu Ayru a členství. Dostupnost zatím nepotvrzena.');
             buttons([['✦ Zobrazit lednový plán', () => action(guide.showJanuary)]]);
             return;
         }
 
-        if (/biom|kmen/.test(q) && !exactTheme && !cat && budget === null) {
+        if (/biom|kmen|tribe/.test(q) && !exactTheme && !cat && budget === null) {
             message('Antirōs má 12 biomů a 36 kmenů. Každý bude mít své motivy. Vyber si biomek nebo napiš název konkrétního kmene.');
             buttons(biomes.map(b => [b.name, () => action(() => guide.showCollection(b.name))]));
             return;
         }
 
-        if (budget !== null || /darek|dark|doporuc|nejlevn|tip na/.test(q)) {
+        if (budget !== null || /darek|dark|doporuc|nejlevn|tip na|gift|recommend|cheapest/.test(q)) {
 
             let choices = products.filter(p => !p.priceLabel && (!cat || p.category === cat.id) && (!budgetMatch || p.price <= budget));
 
@@ -255,7 +255,7 @@
                 return;
             }
 
-            if (/nejlevn/.test(q)) choices.sort((a, b) => a.price - b.price);
+            if (/nejlevn|cheapest/.test(q)) choices.sort((a, b) => a.price - b.price);
             else choices.sort((a, b) => Number(b.january) - Number(a.january) || Math.abs(a.price - (budget === null ? 199 : budget * .7)) - Math.abs(b.price - (budget === null ? 199 : budget * .7)));
 
             productSuggestions(choices, budget !== null ? 'Tady jsou moje tipy do ' + money(budget) + '. Ceny jsou stále jen návrhy.' : 'Mám několik tipů! Všechno teprve připravujeme, ale můžeš si prohlédnout detail.');
@@ -277,7 +277,7 @@
         }
         // A concrete product name is matched before falling back to an entire category.
 
-        const direct = products.filter(p => norm(p.name) === q || norm(p.name).includes(q) || (norm(p.name).length >= 5 && q.includes(norm(p.name))));
+        const direct = products.filter(p => [p.name,window.AntI18n?.t(p.name)||p.name].some(n => norm(n)===q || norm(n).includes(q) || (norm(n).length>=5 && q.includes(norm(n)))));
 
         if (direct.length) {
             productSuggestions(direct, 'Našel jsem tyto připravované produkty:');
@@ -290,7 +290,7 @@
             return;
         }
 
-        if (/mapa|atlas sveta|svet antir|besti(ar|ar)/.test(q)) {
+        if (/mapa|atlas sveta|svet antir|besti(ar|ar)|map|bestiary/.test(q)) {
 
             message('Antirōs můžeš objevovat i mimo obchod.');
             buttons([
@@ -305,7 +305,7 @@
 
         }
 
-        if (/^(ahoj|cau|dobry den|nazdar|hello)/.test(q)) {
+        if (/^(ahoj|cau|dobry den|nazdar|hello|hi)/.test(q)) {
             message('Ahooooj! 💚 Rád tě vidím. Pojďme najít nějaký poklad!');
             mainMenu();
             return;

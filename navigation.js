@@ -377,7 +377,7 @@
   function render() {
     const q = normalize(input.value.trim());
     const words = q.split(/\s+/).filter(Boolean);
-    const matches = records.filter(r=>words.every(w=>normalize(r.join(' ')).includes(w)));
+    const matches = records.filter(r=>words.every(w=>normalize(window.AntI18n?.search(r) || r.join(' ')).includes(w)));
     const shown = q ? matches : matches.slice(0,8);
     results.replaceChildren();
     status.textContent = q ? (matches.length ? matches.length+' nalezených stránek' : 'Nic jsme nenašli. Zkus jiné slovo.') : 'Oblíbené sekce';

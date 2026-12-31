@@ -78,13 +78,13 @@
 
             if (state.launch === 'jan' && !p.january || state.launch === 'later' && p.january) return false;
 
-            return !query || normalize([p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)].join(' ')).includes(query);
+            return !query || normalize(window.AntI18n?.search([p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)]) || [p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)].join(' ')).includes(query);
 
         });
 
         if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
         else if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
-        else if (state.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'cs'));
+        else if (state.sort === 'az') list.sort((a, b) => (window.AntI18n?.t(a.name) || a.name).localeCompare(window.AntI18n?.t(b.name) || b.name, window.AntI18n?.lang || 'cs'));
         else list.sort((a, b) => Number(b.january) - Number(a.january));
 
         return list;

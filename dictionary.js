@@ -3,7 +3,7 @@
     function f() {
         let c = 0, v = q.value.trim().toLocaleLowerCase('cs');
         for (const r of rs) {
-            let ok = r.dataset.search.toLocaleLowerCase('cs').includes(v) && (g.value === 'all' || g.value === r.dataset.group);
+            let ok = (r.dataset.search + ' ' + r.textContent).toLocaleLowerCase('cs').includes(v) && (g.value === 'all' || g.value === r.dataset.group);
             r.hidden = !ok;
             if (ok) c++;
         }

@@ -59,3 +59,8 @@
 }
 @media(prefers-reduced-motion:reduce) { .ant-nav *, .ant-search * { animation:none!important;transition:none!important; } }
 html.embedded .ant-nav{display:none!important}
+/* A compact language action, available even on narrow screens. */
+.ant-nav__language { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:42px; padding:0 6px; background:transparent; color:var(--ant-gold); border:1px solid #d5b97c32; border-radius:5px; font:600 12px/1 system-ui,sans-serif; cursor:pointer; }
+.ant-nav__language:hover { background:#e5c78d12; }
+@media(max-width:520px) { .ant-nav__language { display:inline-flex; min-width:29px;height:37px;padding:0 4px; } }
+@media(max-width:365px) { .ant-nav__brand-mark { display:none; } .ant-nav__bar { gap:5px;padding-inline:8px; } }
