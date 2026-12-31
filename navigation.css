@@ -64,3 +64,9 @@ html.embedded .ant-nav{display:none!important}
 .ant-nav__language:hover { background:#e5c78d12; }
 @media(max-width:520px) { .ant-nav__language { display:inline-flex; min-width:29px;height:37px;padding:0 4px; } }
 @media(max-width:365px) { .ant-nav__brand-mark { display:none; } .ant-nav__bar { gap:5px;padding-inline:8px; } }
+
+/* Shared author link in non-home footers. */
+.ant-author-footer-link { display:block; text-align:center; padding:14px 12px 0; font:500 .85rem/1.5 system-ui,sans-serif; color:#e5c78d; }
+.ant-author-footer-link a:hover { text-decoration:underline; }
+/* A longer home footer link list may wrap rather than crowd the brand. */
+footer .footer-links { flex-wrap:wrap; row-gap:10px; }

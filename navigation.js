@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const records = [
+  ["O autorce","autorka.html","Pseudonym, příběh, vize, sociální sítě"],
   [
     "Domů",
     "index.html",
