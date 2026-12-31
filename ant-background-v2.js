@@ -64,7 +64,12 @@ body[data-ant-theme="galaxy"] #ant-bg-scene .ant-shade { background: radial-grad
 body.ant-bg-active .panel, body.ant-bg-active .info-card, body.ant-bg-active .hub-grid a { background: linear-gradient(145deg,#132233dc,#0a1422c9); backdrop-filter: blur(9px); }
 body.ant-bg-active .portal-hub { background: linear-gradient(180deg,#0c1423a8,#0f252d70); }
 body.ant-bg-active .site-footer { background: #08101cba; }
-.ant-bg-toggle { display: inline-flex; align-items: center; gap: .45rem; color: #e8ded0; background: #101a2be8; border: 1px solid #ffffff44; border-radius: 999px; padding: 8px 13px; font: 600 .78rem system-ui,sans-serif; cursor: pointer; margin: 8px 0; }
+.ant-bg-settings { display: flex; justify-content: center; align-items: center; width: 100%; padding: 16px 16px 4px; box-sizing: border-box; }
+.ant-bg-toggle { position: static; display: inline-flex; align-items: center; gap: .5rem; min-height: 36px; max-width: 100%; color: #e8ded0; background: #101a2be8; border: 1px solid #d5b97c44; border-radius: 999px; padding: 8px 13px; font: 500 .78rem system-ui,sans-serif; cursor: pointer; margin: 0; white-space: normal; text-align: center; }
+.ant-bg-toggle::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #94a0b0; }
+.ant-bg-toggle[aria-pressed="true"]::before { background: #9deee3; box-shadow: 0 0 6px #9deee366; }
+.ant-bg-toggle:hover:not(:disabled) { border-color: #d5b97c99; }
+.ant-bg-toggle:disabled { cursor: default; opacity: .7; }
 .ant-bg-toggle:focus-visible { outline: 2px solid #9deee3; outline-offset: 3px; }
 .ant-bg-off #ant-bg-scene *, .ant-bg-off #ant-bg-scene { animation: none !important; transition: none !important; }
 .ant-bg-off .ant-land { transform: none !important; }
@@ -82,16 +87,23 @@ body.ant-bg-active #ant-bg-scene .ant-nebula { opacity: .62; }
 body[data-ant-theme="galaxy"] #ant-bg-scene .ant-nebula { opacity: 1; background: radial-gradient(ellipse at 18% 72%,#643d9f99,transparent 58%),radial-gradient(ellipse at 77% 22%,#277fac88,transparent 52%),radial-gradient(ellipse at 48% 48%,#59449866,transparent 62%),radial-gradient(ellipse at 30% 20%,#123b6a99,transparent 52%); }
 body.ant-bg-active #ant-bg-scene .ant-shade { background: linear-gradient(180deg,#04081044,#04081077 45%,#040810a0),radial-gradient(ellipse at center,transparent 15%,#03060d77 100%); }
 body[data-ant-theme="galaxy"] #ant-bg-scene .ant-shade { background: radial-gradient(ellipse at center,transparent,#03050b66); }
-body.ant-bg-active .ant-bg-toggle { position: fixed; right: 12px; bottom: 12px; z-index: 60; margin: 0; box-shadow: 0 2px 12px #0005; }
-@media (max-width: 700px) { body.ant-bg-active .ant-bg-toggle { font-size: .68rem; padding: 6px 9px; bottom: 8px; right: 8px; } }
+@media (max-width: 700px) { .ant-bg-settings { padding: 12px 12px 4px; } .ant-bg-toggle { min-height: 44px; } }
 `;
     document.head.append(css);
     body.classList.add('ant-bg-active');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disabled = false; try { disabled = localStorage.getItem('ant-bg-motion') === 'off'; } catch (_) {}
     const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'ant-bg-toggle';
-    const target = document.querySelector('footer .wrap, footer .container, footer') || body;
-    target.append(toggle);
+    const settings = document.createElement('div'); settings.className = 'ant-bg-settings';
+    // Keep the control in the document flow, outside the footer's existing columns.
+    (document.querySelector('footer') || body).append(settings);
+    settings.append(toggle);
+    function english() {
+      if (window.AntI18n) return window.AntI18n.lang === 'en';
+      const requested = new URLSearchParams(location.search).get('lang');
+      if (['en','cs','cz'].includes(requested)) return requested === 'en';
+      try { return localStorage.getItem('ant-lang') === 'en'; } catch (_) { return document.documentElement.lang === 'en'; }
+    }
     const ctx = canvas.getContext('2d');
     let w=1,h=1,particles=[],frame=0,last=0,meteor=null,nextMeteor=0;
     const small = matchMedia('(max-width: 700px), (pointer: coarse)');
@@ -110,7 +122,7 @@ body.ant-bg-active .ant-bg-toggle { position: fixed; right: 12px; bottom: 12px; 
       ctx.globalAlpha=1;
     }
     function tick(now){frame=0;if(disabled||reduced.matches||document.hidden)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;draw(now,dt,true);frame=requestAnimationFrame(tick);}
-    function sync(){const off=disabled||reduced.matches;body.classList.toggle('ant-bg-off',off);toggle.textContent=off?'✧ Animace pozadí: vypnuté':'✧ Animace pozadí: zapnuté';toggle.setAttribute('aria-pressed',String(!off));toggle.disabled=reduced.matches;toggle.title=reduced.matches?'Respektuje nastavení omezení pohybu zařízení':'';if(frame)cancelAnimationFrame(frame);frame=0;last=0;scene.style.removeProperty('--ant-x');scene.style.removeProperty('--ant-y');if(off||document.hidden)draw(0,0,false);else frame=requestAnimationFrame(tick);}
+    function sync(){const off=disabled||reduced.matches;body.classList.toggle('ant-bg-off',off);const en=english();toggle.textContent=en?(off?'Background animation: off':'Background animation: on'):(off?'Animace pozadí: vypnuto':'Animace pozadí: zapnuto');toggle.setAttribute('aria-pressed',String(!off));toggle.setAttribute('aria-label',en?'Background animation':'Animace pozadí');toggle.disabled=reduced.matches;toggle.title=reduced.matches?(en?'Follows your device’s reduced motion setting.':'Respektuje nastavení omezení pohybu zařízení.'):'';if(frame)cancelAnimationFrame(frame);frame=0;last=0;scene.style.removeProperty('--ant-x');scene.style.removeProperty('--ant-y');if(off||document.hidden)draw(0,0,false);else frame=requestAnimationFrame(tick);}
     toggle.addEventListener('click',()=>{disabled=!disabled;try{localStorage.setItem('ant-bg-motion',disabled?'off':'on');}catch(_){}sync();});
     if (reduced.addEventListener) reduced.addEventListener('change',sync); else if (reduced.addListener) reduced.addListener(sync);document.addEventListener('visibilitychange',sync);
     addEventListener('resize',()=>{resize();if(disabled||reduced.matches)draw(0,0,false);},{passive:true});
