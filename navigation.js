@@ -6,7 +6,7 @@
 ["Maqūri", "bestiar.html#maquri", "Fauna Bestiář"],["Qarümi", "bestiar.html#qarumi", "Fauna Bestiář"],["Leqavir", "bestiar.html#leqavir", "Fauna Bestiář"],["Zhaelmor", "bestiar.html#zhaelmor", "Fauna Bestiář"],["Smaragdový okřídlenec", "bestiar.html#smaragdovy-okridlenec", "Fauna Bestiář"],
 ["Náqiri ka", "nyvare.html", "Chybíš mi Nyvarë I miss you"],
 
-["Kariéra","projekt.html#kariera","Práce spolupráce"],["Novinky","projekt.html#novinky","Vývojový deník"],["Roadmapa","projekt.html#roadmapa","Plány"],["Podpora","podpora.html","FAQ Kontakt Nahlásit chybu"],["Právní informace","informace.html","Autorská práva Ochrana osobních údajů"],["Katalog 2027","eshop.html#rocni-katalog","Novinky produkty"],
+["Kariéra","projekt.html#kariera","Práce spolupráce"],["Podpora","podpora.html","FAQ Kontakt Nahlásit chybu"],["Právní informace","informace.html","Autorská práva Ochrana osobních údajů"],["Výběr 2027","eshop.html?vyber=featured#katalog","Produkty"],
   ["O autorce","autorka.html","Pseudonym, příběh, vize, sociální sítě"],
   [
     "Domů",

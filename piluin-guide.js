@@ -12,7 +12,7 @@
       showCollection:theme=>go('eshop.html?kolekce='+encodeURIComponent(theme)+'#katalog'),
       showCategory:id=>go('eshop.html?kategorie='+encodeURIComponent(id)+'#katalog'),
       showProduct:id=>go('eshop.html?produkt='+encodeURIComponent(id)),
-      showCart:()=>go('eshop.html#kosik')
+      showCart:()=>go('eshop.html?ulozene=1#katalog')
     };
 
     if (!data || !guide || document.querySelector('.piluin-widget')) return;
@@ -152,7 +152,7 @@
             ['Najít svůj kmen',()=>go('kmenovy-test.html')],
             ['Bestiář',()=>go('bestiar.html')],
             ['Slovník Nyvarë',()=>go('nyvare.html')],
-            ['Katalog 2027',()=>go('eshop.html#rocni-katalog')],
+            ['Katalog 2027',()=>go('eshop.html?vyber=featured#katalog')],
             ['Pomoc s účtem',()=>go('podpora.html#faq')],
             ['Tip na dárek',()=>answer('Doporuč mi dárek')],
             ['Encyklopedie Antirōsu',()=>go('encyklopedie.html')]
@@ -215,8 +215,8 @@
             message('Náqiri ka znamená Chybíš mi.');
             buttons([['Slovník Nyvarë',()=>go('nyvare.html')]]);return;
         }
-        if (/(discord|komunita|community|novink|news)/.test(q)) {
-            buttons([['Komunita na Discordu',()=>go('https://discord.gg/AHjjQeVTF')],['Novinky projektu',()=>go('projekt.html#novinky')]]);return;
+        if (/(discord|komunita|community)/.test(q)) {
+            buttons([['Komunita na Discordu',()=>go('https://discord.gg/AHjjQeVTF')]]);return;
         }
         if (/(prihlas|heslo|registrac|ucet|login|password|account|sign in)/.test(q)) {
             message('S účtem ti pomůže stránka Můj účet nebo naše časté dotazy.');
@@ -239,7 +239,7 @@
             buttons([['Interaktivní atlas',()=>go('atlas.html')],['Bestiář',()=>go('bestiar.html')],['12 biomů',()=>go('biomy-index.html')]]);return;
         }
         if (/(rok|rocni|katalog|catalogue|catalog|2028)/.test(q) && !/(darek|gift|do [0-9])/.test(q)) {
-            buttons([['Roční katalog',()=>go('eshop.html#rocni-katalog')],['Produktový katalog',()=>action(guide.showCatalogue)]]);return;
+            buttons([['Výběr 2027',()=>go('eshop.html?vyber=featured#katalog')],['Produktový katalog',()=>action(guide.showCatalogue)]]);return;
         }
         const budgetMatch = q.match(/(?:do|max(?:imalne)?|pod|rozpocet|under|up to|budget)\s*(\d[\d\s]*)\s*(?:kc|korun|czk)?/);
 
@@ -251,10 +251,10 @@
 
         if (/(dostup|objedn|platb|zaplat|koupit|nakoup|skladem|doruc|doprav|odesl|vracen|availab|order|payment|buy|shipping|delivery|return)/.test(q) && !(/kosik|cart/.test(q))) {
 
-            message('Zatím připravujeme všechny produkty a nelze je objednat. Ceny jsou orientační, doprava ani platby ještě nejsou propojené. Ukázkový košík si ale můžeš bezpečně vyzkoušet.');
+            message('Katalog je k prohlížení, objednávky zatím nejsou dostupné.');
 
             buttons([
-                ['▱ Otevřít ukázkový košík', () => action(guide.showCart)],
+                ['Uložené produkty', () => action(guide.showCart)],
                 ['✦ Plán na leden', () => action(guide.showJanuary)]
             ]);
             return;
@@ -262,20 +262,20 @@
         }
 
         if (/kosik|cart/.test(q)) {
-            message('Tudy do ukázkového košíku. Nic se skutečně neobjedná ani nezaplatí.');
-            buttons([['▱ Otevřít košík', () => action(guide.showCart)]]);
+            message('Tady najdeš své uložené produkty.');
+            buttons([['Uložené produkty', () => action(guide.showCart)]]);
             return;
         }
 
         if (/leden|ledn|2027|prvni.*produkt|january/.test(q)) {
-            message('Na leden 2027 plánujeme první digitální kolekci: emotikony Piluina, tapety, slovník Nyvarë, kartu Ayru a členství. Dostupnost zatím nepotvrzena.');
+            message('Prohlédni si výběr digitálních produktů pro leden 2027.');
             buttons([['✦ Zobrazit lednový plán', () => action(guide.showJanuary)]]);
             return;
         }
 
         if (/biom|kmen|tribe/.test(q) && !exactTheme && !cat && budget === null) {
             message('Antirōs má 12 biomů a 36 kmenů. Vyber si krajinu nebo navštiv přehled kmenů.');
-            buttons([['12 biomů',()=>go('biomy-index.html')],['36 kmenů',()=>go('kmeny-index.html')],['Produktové kolekce',()=>go('eshop.html#rocni-katalog')]]);
+            buttons([['12 biomů',()=>go('biomy-index.html')],['36 kmenů',()=>go('kmeny-index.html')],['Produktové kolekce',()=>go('eshop.html?vyber=featured#katalog')]]);
             return;
         }
 

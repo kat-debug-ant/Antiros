@@ -38,15 +38,17 @@
 
     const themes = ['Antirōs', 'Piluin', 'Ayru', 'Thar’kael', 'Nyvarë', ...biomeNames, ...tribeNames];
 
-    const storageKey = 'antiros-shop-demo-v2';
+    const storageKey = 'ant-shop-interest-v1';
 
-    let activeCategory = 'all', limit = 18, detailProduct = null, cart = [], toastTimer;
+    let activeCategory = 'all', activeGroup = 'all', limit = 24, onlySaved = false;
+    let saved = new Set();
+    try {const ids=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(ids))saved=new Set(ids.filter(id=>productMap[id]));}catch(_){}
 
     const state = {
         query: '',
         collection: 'all',
         launch: 'all',
-        sort: 'default'
+        sort: 'default', max: ''
     };
 
     const variants = p => {
@@ -65,374 +67,116 @@
 
     };
 
-    const belongs = (p, theme) => theme === 'all' || p.theme === theme || variants(p).includes(theme);
-
-    const filtered = () => {
-
-        const query = normalize(state.query.trim());
-
-        const list = products.filter(p => {
-
-            if (activeCategory !== 'all' && p.category !== activeCategory) return false;
-
-            if (!belongs(p, state.collection)) return false;
-
-            if (state.launch === 'jan' && !p.january || state.launch === 'later' && p.january || state.launch === 'featured' && !featuredIds.has(p.id)) return false;
-
-            return !query || normalize(window.AntI18n?.search([p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)]) || [p.name, p.theme, catMap[p.category].name, p.description, ...variants(p)].join(' ')).includes(query);
-
+    const groups = [
+        ['all','Vše',categories.map(c=>c.id)],
+        ['digital','Digitální a technologie',['digital','tech','media']],
+        ['books','Knihy a papírnictví',['knihy','papir']],
+        ['fashion','Oblečení a doplňky',['obleceni','tasky','sperky','cosplay']],
+        ['collect','Plyšáci a sběratelství',['plys','sber','limit']],
+        ['home','Domov a kuchyně',['domov','kuchyn','vune']],
+        ['games','Hry',['hry']],
+        ['beauty','Kosmetika a potraviny',['kosmetika','jidlo']]
+    ];
+    const groupMap = Object.fromEntries(groups.map(g=>[g[0],g]));
+    const groupFor = id=>groups.find(g=>g[0]!=='all'&&g[2].includes(id))?.[0]||'all';
+    const t = s=>window.AntI18n?.t(s)||s;
+    const belongs = (p, theme) => theme==='all'||p.theme===theme||variants(p).includes(theme);
+    const options=(value,label)=>'<option value="'+esc(value)+'">'+esc(label)+'</option>';
+    const themeOptions=(arr)=>arr.map(v=>options(v,v)).join('');
+    $('collectionFilter').innerHTML=options('all','Všechny kolekce')+'<optgroup label="Hlavní kolekce">'+themeOptions(themes.slice(0,5))+'</optgroup><optgroup label="Dvanáct biomů">'+themeOptions(biomeNames)+'</optgroup>'+biomes.map(b=>'<optgroup label="'+esc(b.name)+'">'+themeOptions(b.tribes)+'</optgroup>').join('');
+    $('categoryGroups').innerHTML=groups.map(([id,label,ids])=>'<button type="button" class="simple-category" data-group="'+id+'" aria-pressed="false"><span>'+esc(label)+'</span><small>'+products.filter(p=>ids.includes(p.category)).length+'</small></button>').join('');
+    const filtered=()=>{
+        const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);
+        const list=products.filter(p=>{
+            if(!groupMap[activeGroup][2].includes(p.category))return false;
+            if(activeCategory!=='all'&&p.category!==activeCategory)return false;
+            if(onlySaved&&!saved.has(p.id))return false;
+            if(!belongs(p,state.collection))return false;
+            if(state.launch==='jan'&&!p.january||state.launch==='later'&&p.january||state.launch==='featured'&&!featuredIds.has(p.id))return false;
+            if(state.max!==''&&p.price>Number(state.max))return false;
+            const hay=normalize(window.AntI18n?.search([p.name,p.theme,catMap[p.category].name,p.description,...variants(p)])||[p.name,p.theme,catMap[p.category].name,p.description,...variants(p)].join(' '));
+            return words.every(w=>hay.includes(w));
         });
-
-        if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
-        else if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
-        else if (state.sort === 'az') list.sort((a, b) => (window.AntI18n?.t(a.name) || a.name).localeCompare(window.AntI18n?.t(b.name) || b.name, window.AntI18n?.lang || 'cs'));
-        else list.sort((a, b) => Number(b.january) - Number(a.january));
-
+        if(state.sort==='low')list.sort((a,b)=>a.price-b.price);
+        else if(state.sort==='high')list.sort((a,b)=>b.price-a.price);
+        else if(state.sort==='az')list.sort((a,b)=>t(a.name).localeCompare(t(b.name),window.AntI18n?.lang||'cs'));
+        else list.sort((a,b)=>Number(b.january)-Number(a.january));
         return list;
-
     };
-
-    const displayArt = (p, theme) => {
-
-        const cat = catMap[p.category], biome = biomeMap[theme], image = p.image || (biome?.image) || (/piluin/i.test(theme+' '+p.name) ? 'piluin-guide.webp' : null);
-
-        let visual, isImage = false;
-
-        if (image) {
-            visual = '<img src="' + esc(image) + '" alt="Ilustrace biomu ' + esc(biome?.name || p.theme) + '" loading="lazy">';
-            isImage = true;
-        }
-        else if (art[p.id]) {
-            visual = '<img style="object-fit:contain;max-width:90%" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(art[p.id]).replace(/'/g, '%27') + '" alt="Ilustrace produktu">';
-        }
-        else visual = '<span class="product-rune" aria-hidden="true">' + esc(cat.symbol) + '</span>';
-
-        return '<div class="shop-product-art' + (isImage ? ' has-image' : '') + '" style="--art-color:' + cat.color + '44;--art-accent:' + cat.color + '">' + visual +
-            '<span class="art-stamp' + (p.january ? ' launch' : '') + '">' + (p.january ? 'PLÁN LEDEN 2027' : 'PŘIPRAVUJEME') + '</span><span class="art-caption">' + (isImage ? 'ILUSTRACE MOTIVU' : 'ILUSTRACE PRODUKTU') + '</span></div>';
-
-    };
-
-    const renderCategories = () => {
-        $('categoryList').innerHTML = '<option value="all">Všechny kategorie</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
-    };
-
-    const render = () => {
-
-        const rows = filtered(), shown = rows.slice(0, limit);
-
-        $('shopResultCount').textContent = rows.length + ' plánovaných položek' + (shown.length < rows.length ? ' · Zobrazeno ' + shown.length : '');
-
-        $('emptyShop').hidden = rows.length !== 0;
-
-        $('loadMore').hidden = shown.length >= rows.length;
-
-        $('productGrid').innerHTML = shown.map(p => {
-
-            const theme = state.collection === 'all' ? p.theme : state.collection;
-
-            return '<article class="shop-product">' + displayArt(p, theme) + '<div class="shop-product-body"><span class="shop-product-category">' + esc(catMap[p.category].name) + ' · ' + esc(theme) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.description) + '</p><div class="shop-product-bottom"><span class="shop-product-price">' + esc(money(p)) + '<small>Orientační cena</small></span><button type="button" class="shop-detail-btn" data-product="' + p.id + '" aria-label="Detail: ' + esc(p.name) + '">Detail →</button></div></div></article>';
-
+    function displayArt(p,theme){
+        const cat=catMap[p.category], biome=biomeMap[theme], image=p.image||biome?.image||(/piluin/i.test(theme+' '+p.name)?'piluin-guide.webp':null);
+        const visual=art[p.id]?'<img src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art[p.id]).replace(/'/g,'%27')+'" alt="" loading="lazy">':image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'<span class="product-rune" aria-hidden="true">'+esc(cat.symbol)+'</span>';
+        return '<div class="simple-art" style="--art-color:'+cat.color+'44;--art-accent:'+cat.color+'">'+visual+'</div>';
+    }
+    function syncCategories(){
+        $('categoryList').innerHTML=options('all','Všechny podkategorie')+categories.filter(c=>groupMap[activeGroup][2].includes(c.id)).map(c=>options(c.id,c.name)).join('');
+        $('categoryList').value=activeCategory;
+        document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===activeGroup)));
+    }
+    function render(){
+        const rows=filtered(),shown=rows.slice(0,limit);
+        $('shopResultCount').textContent=window.AntI18n?.lang==='en'?rows.length+' products'+(shown.length<rows.length?' · Showing '+shown.length:''):rows.length+' produktů'+(shown.length<rows.length?' · Zobrazeno '+shown.length:'');
+        $('savedCount').textContent=saved.size;
+        $('savedFilter').setAttribute('aria-pressed',String(onlySaved));
+        $('emptyShop').hidden=rows.length!==0;
+        $('emptyShop').textContent=onlySaved&&!saved.size?'Zatím tu nemáš žádné uložené produkty.':'Žádné produkty neodpovídají výběru.';
+        $('loadMore').hidden=shown.length>=rows.length;
+        $('productGrid').innerHTML=shown.map(p=>{
+            const theme=state.collection==='all'?p.theme:state.collection;
+            return '<article class="simple-product"><button type="button" class="simple-product-open" data-product="'+esc(p.id)+'">'+displayArt(p,theme)+'<span class="simple-product-info"><small>'+esc(catMap[p.category].name)+'</small><strong>'+esc(p.name)+'</strong><span class="simple-price">'+esc(money(p))+'</span></span></button><button type="button" class="simple-heart" data-save="'+esc(p.id)+'" aria-label="'+esc(saved.has(p.id)?'Odebrat z uložených':'Uložit produkt')+'" aria-pressed="'+saved.has(p.id)+'">'+(saved.has(p.id)?'♥':'♡')+'</button></article>';
         }).join('');
-
-        $('categoryList').value = activeCategory;
-
-    };
-
-    const refresh = () => {
-        limit = 18;
-        render();
-    };
-
-    function scrollCatalog() {
-        document.getElementById('katalog').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        document.querySelectorAll('[data-quick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quick===state.collection||b.dataset.quick===state.launch)));
+        $('resetShop').hidden=!(activeGroup!=='all'||activeCategory!=='all'||onlySaved||state.query||state.collection!=='all'||state.launch!=='all'||state.sort!=='default'||state.max!=='');
     }
-
-    function reset() {
-
-        activeCategory = 'all';
-        Object.assign(state, {
-            query: '',
-            collection: 'all',
-            launch: 'all',
-            sort: 'default'
-        });
-
-        $('shopSearch').value = '';
-        $('collectionFilter').value = 'all';
-        $('launchFilter').value = 'all';
-        $('sortShop').value = 'default';
-        refresh();
-
+    function refresh(){limit=24;render();}
+    function reset(){
+        activeGroup='all';activeCategory='all';onlySaved=false;
+        Object.assign(state,{query:'',collection:'all',launch:'all',sort:'default',max:''});
+        $('shopSearch').value='';$('collectionFilter').value='all';$('launchFilter').value='all';$('sortShop').value='default';$('priceMax').value='';syncCategories();refresh();
     }
-
-    function selectCollection(theme) {
-        reset();
-        state.collection = theme;
-        $('collectionFilter').value = theme;
-        refresh();
-        scrollCatalog();
+    function setGroup(id){if(!groupMap[id])return;activeGroup=id;activeCategory='all';syncCategories();refresh();}
+    function scrollCatalog(){$('katalog').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    function setTheme(theme){state.collection=theme;$('collectionFilter').value=theme;refresh();}
+    function setLaunch(value){state.launch=value;$('launchFilter').value=value;refresh();}
+    function toggleSaved(id){
+        const next=new Set(saved);next.has(id)?next.delete(id):next.add(id);
+        try{localStorage.setItem(storageKey,JSON.stringify([...next]));saved=next;render();return true;}catch(_){return false;}
     }
-
-    function selectJanuary() {
-        reset();
-        state.launch = 'jan';
-        $('launchFilter').value = 'jan';
-        refresh();
-        scrollCatalog();
+    function openProduct(id){
+        const p=productMap[id];if(!p)return;
+        const vs=variants(p),theme=vs.includes(state.collection)?state.collection:vs[0];
+        $('productDetail').innerHTML='<div class="detail-layout simple-detail"><div id="detailArt">'+displayArt(p,theme)+'<p class="simple-art-label">Ilustrační náhled</p></div><div class="detail-content"><p class="shop-product-category">'+esc(catMap[p.category].name)+'</p><h2 id="productDialogTitle">'+esc(p.name)+'</h2><p>'+esc(p.description)+'</p><span class="detail-price">'+esc(money(p))+'</span><small class="simple-art-label">Orientační cena</small>'+(vs.length>1?'<label for="detailVariant" class="field-label">Motiv / kolekce</label><select class="field" id="detailVariant">'+vs.map(v=>'<option value="'+esc(v)+'"'+(v===theme?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<p class="simple-art-label">'+esc(theme)+'</p>')+'<button type="button" class="btn" id="detailSave"></button><small id="detailStatus" class="simple-art-label" role="status">Uloženo v tomto prohlížeči</small></div></div>';
+        const btn=$('detailSave'),status=$('detailStatus');
+        function update(){btn.textContent=saved.has(id)?'Odebrat z uložených':'Uložit produkt';btn.setAttribute('aria-pressed',String(saved.has(id)));status.hidden=!saved.has(id);}
+        $('detailVariant')?.addEventListener('change',e=>{$('detailArt').innerHTML=displayArt(p,e.target.value)+'<p class="simple-art-label">Ilustrační náhled</p>';});
+        btn.addEventListener('click',()=>{if(toggleSaved(id))update();else{status.hidden=false;status.textContent='Uložení se nezdařilo.';}});
+        update();if(!$('productDialog').open)$('productDialog').showModal();
     }
-
-    const buildOptions = (arr, selected) => arr.map(v => '<option value="' + esc(v) + '"' + (selected === v ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
-
-    $('collectionFilter').innerHTML += '<optgroup label="Hlavní kolekce">' + buildOptions(themes.slice(0, 5)) + '</optgroup><optgroup label="Dvanáct biomů">' + buildOptions(biomeNames) + '</optgroup>' + biomes.map(b => '<optgroup label="Kmeny – ' + esc(b.name) + '">' + buildOptions(b.tribes) + '</optgroup>').join('');
-
-    $('biomeCollections').innerHTML = biomes.map(b => '<button type="button" class="biome-tile" data-collection="' + esc(b.name) + '" style="--biome-img:url(' + b.image + ')"><strong>' + esc(b.name) + '</strong><small>' + esc(b.type) + '</small></button>').join('');
-
-    if (art.piluin) $('piluinCollectionArt').innerHTML = art.piluin;
-
-    $('heroProductCount').textContent = products.length;
-
-    renderCategories();
-    const tile = p => '<button type="button" class="annual-item" data-product="'+esc(p.id)+'">'+displayArt(p,p.theme)+'<span class="annual-item-text"><strong>'+esc(p.name)+'</strong><span>'+esc(money(p))+'</span><small>Orientační cena</small></span></button>';
-    $('annualNew').innerHTML=products.filter(p=>p.january).map(tile).join('');
-    $('annualFeatured').innerHTML=products.filter(p=>featuredIds.has(p.id)).map(tile).join('');
-    const y = $('annualYear');
-    y.addEventListener('change',()=>{$('annual2027').hidden=y.value!=='2027';$('annualEmpty').hidden=y.value==='2027';});
-    document.querySelectorAll('[data-catalog-view]').forEach(button=>button.addEventListener('click',()=>{
-        reset();state.launch=button.dataset.catalogView;$('launchFilter').value=state.launch;refresh();scrollCatalog();
+    $('categoryGroups').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b)setGroup(b.dataset.group);});
+    document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
+        const q=b.dataset.quick;if(['jan','featured'].includes(q))setLaunch(state.launch===q?'all':q);else setTheme(state.collection===q?'all':q);
     }));
-    $('rocni-katalog').addEventListener('click',e=>{const btn=e.target.closest('[data-product]');if(btn)openProduct(btn.dataset.product);});
-    render();
-
-    // Local demo shopping cart; no order is submitted or sent anywhere.
-
-    const isValidLine = l => l && productMap[l.id] && variants(productMap[l.id]).includes(l.variant) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 99;
-
-    try {
-
-        const stored = localStorage.getItem(storageKey);
-
-        if (stored) {
-            const raw = JSON.parse(stored);
-            if (Array.isArray(raw)) cart = raw.filter(isValidLine);
-        }
-        else {
-
-            const legacy = JSON.parse(localStorage.getItem('antiros-demo-kosik-v1') || '{}');
-
-            for (const [id, qty] of Object.entries(legacy)) if (productMap[id] && Number.isInteger(qty) && qty > 0) cart.push({
-                id,
-                variant: variants(productMap[id])[0],
-                qty: Math.min(99, qty)
-            });
-
-        }
-
-    } catch { }
-
-    const saveCart = () => {
-        try {
-            localStorage.setItem(storageKey, JSON.stringify(cart));
-        } catch { }
+    $('shopSearch').addEventListener('input',e=>{state.query=e.target.value;refresh();});
+    $('categoryList').addEventListener('change',e=>{activeCategory=e.target.value;refresh();});
+    for(const [id,key] of [['collectionFilter','collection'],['launchFilter','launch'],['sortShop','sort'],['priceMax','max']])$(id).addEventListener(id==='priceMax'?'input':'change',e=>{state[key]=e.target.value;refresh();});
+    $('savedFilter').addEventListener('click',()=>{onlySaved=!onlySaved;refresh();});
+    $('resetShop').addEventListener('click',reset);
+    $('loadMore').addEventListener('click',()=>{limit+=24;render();});
+    $('productGrid').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b){const id=b.dataset.save;if(toggleSaved(id))$('productGrid').querySelector('[data-save="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});else{b.setAttribute('aria-label',t('Uložení se nezdařilo.'));}return;}const product=e.target.closest('[data-product]');if(product)openProduct(product.dataset.product);});
+    $('closeProduct').addEventListener('click',()=>$('productDialog').close());
+    $('productDialog').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();}});
+    window.ANTIROS_SHOP_GUIDE={
+        showCatalogue(){reset();scrollCatalog();},showJanuary(){reset();setLaunch('jan');scrollCatalog();},
+        showCollection(theme){if(themes.includes(theme)){reset();setTheme(theme);scrollCatalog();}},
+        showCategory(id){if(catMap[id]){reset();activeGroup=groupFor(id);activeCategory=id;syncCategories();refresh();scrollCatalog();}},
+        search(query){reset();state.query=String(query||'');$('shopSearch').value=state.query;refresh();scrollCatalog();},
+        showProduct:openProduct,showCart(){reset();onlySaved=true;refresh();scrollCatalog();}
     };
-
-    function notify(message) {
-
-        $('shopToast').textContent = message;
-        $('shopToast').hidden = false;
-        clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(() => $('shopToast').hidden = true, 2400);
-
-    }
-
-    const renderCart = () => {
-
-        $('shopCartCount').textContent = cart.reduce((n, l) => n + l.qty, 0);
-
-        $('shopCartTotal').textContent = price(cart.reduce((n, l) => n + productMap[l.id].price * l.qty, 0));
-
-        $('shopCartItems').innerHTML = cart.length ? cart.map((l, i) => {
-
-            const p = productMap[l.id];
-
-            return '<div class="cart-line"><div><strong>' + esc(p.name) + '</strong><p>Motiv: ' + esc(l.variant) + ' · ' + esc(money(p)) + '</p><div class="cart-line-controls"><button type="button" class="tiny-btn" data-line="' + i + '" data-delta="-1" aria-label="Ubrat kus">−</button><span>' + l.qty + '</span><button type="button" class="tiny-btn" data-line="' + i + '" data-delta="1" aria-label="Přidat kus">+</button><button type="button" class="text-link" data-remove="' + i + '">Odebrat</button></div></div><div class="cart-line-price">' + esc(price(p.price * l.qty)) + '</div></div>';
-
-        }).join('') : '<div class="blank">V ukázkovém košíku zatím nic není.</div>';
-
-    };
-
-    function addToCart(p, variant, qty) {
-
-        if (!variants(p).includes(variant)) return;
-
-        qty = Math.min(99, Math.max(1, Math.floor(qty) || 1));
-
-        const existing = cart.find(x => x.id === p.id && x.variant === variant);
-
-        if (existing) existing.qty = Math.min(99, existing.qty + qty);
-        else cart.push({
-            id: p.id,
-            variant,
-            qty
-        });
-
-        saveCart();
-        renderCart();
-        notify('Přidáno do ukázkového košíku.');
-
-    }
-
-    function openProduct(id) {
-
-        const p = productMap[id];
-        if (!p) return;
-
-        detailProduct = p;
-
-        const vs = variants(p), selected = vs.includes(state.collection) ? state.collection : vs[0];
-
-        $('productDetail').innerHTML = '<div class="detail-layout"><div id="detailArt">' + displayArt(p, selected) + '</div><div class="detail-content"><p class="shop-product-category">' + esc(catMap[p.category].name) + '</p><h2 id="productDialogTitle">' + esc(p.name) + '</h2><p>' + esc(p.description) + '</p><span class="detail-price">' + esc(money(p)) + '</span><p class="detail-notice">Orientační plánovaná cena · Nedostupné k objednání</p><form class="detail-form" id="detailForm"><label for="detailVariant" class="field-label">Motiv / kolekce</label><select class="field" id="detailVariant">' + buildOptions(vs, selected) + '</select><label class="field-label" for="detailQty">Počet (pouze ukázka)</label><div class="detail-quantity"><input class="field" id="detailQty" type="number" min="1" max="99" step="1" value="1" required></div><button class="btn" type="submit">Přidat do ukázkového košíku</button></form><p class="detail-notice">Žádná objednávka se nevytváří. </p><button class="btn" type="button" id="ant-interest">Uložit zájem</button><p class="detail-notice" id="ant-interest-status">Zájem se ukládá jen v tomto prohlížeči. Neodesílá se autorce.</p></div></div>';
-
-        $('detailVariant').addEventListener('change', e => $('detailArt').innerHTML = displayArt(p, e.target.value));
-
-        $('detailForm').addEventListener('submit', e => {
-            e.preventDefault();
-            addToCart(p, $('detailVariant').value, Number($('detailQty').value));
-            $('productDialog').close();
-        });
-
-        const interestKey = 'ant-shop-interest-v1';
-        const interest = $('ant-interest');
-        const getInterest = () => {try {const value=JSON.parse(localStorage.getItem(interestKey)||'[]');return Array.isArray(value)?value:[]} catch(_) {return []}};
-        const updateInterest = () => {const saved=getInterest().includes(id);interest.textContent=saved?'Odebrat zájem':'Uložit zájem';interest.setAttribute('aria-pressed',String(saved));};
-        interest.addEventListener('click',()=>{try {const ids=getInterest();localStorage.setItem(interestKey,JSON.stringify(ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]));updateInterest();}catch(_){$('ant-interest-status').textContent='Uložení se nezdařilo.';}});
-        updateInterest();
-        $('productDialog').showModal();
-
-    }
-
-    $('shopSearch').addEventListener('input', e => {
-        state.query = e.target.value;
-        refresh();
-    });
-
-    $('collectionFilter').addEventListener('change', e => {
-        state.collection = e.target.value;
-        refresh();
-    });
-
-    $('sortShop').addEventListener('change', e => {
-        state.sort = e.target.value;
-        refresh();
-    });
-
-    $('launchFilter').addEventListener('change', e => {
-        state.launch = e.target.value;
-        refresh();
-    });
-
-    $('resetShop').addEventListener('click', reset);
-
-    $('loadMore').addEventListener('click', () => {
-        limit += 18;
-        render();
-    });
-
-    $('heroJanuary').addEventListener('click', selectJanuary);
-
-    $('cardJanuary').addEventListener('click', selectJanuary);
-
-    $('categoryList').addEventListener('change', e => {
-        activeCategory = e.target.value;
-        refresh();
-    });
-
-    document.querySelectorAll('[data-collection]').forEach(b => b.addEventListener('click', () => selectCollection(b.dataset.collection)));
-
-    $('productGrid').addEventListener('click', e => {
-        const b = e.target.closest('[data-product]');
-        if (b) openProduct(b.dataset.product);
-    });
-
-    $('openShopCart').addEventListener('click', () => {
-        $('shopCart').showModal();
-    });
-
-    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).close()));
-
-    for (const d of document.querySelectorAll('.shop-dialog')) d.addEventListener('click', e => {
-        if (e.target === d) {
-            const r = d.getBoundingClientRect();
-            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
-        }
-    });
-
-    $('shopCartItems').addEventListener('click', e => {
-
-        const change = e.target.closest('[data-line]'), remove = e.target.closest('[data-remove]');
-
-        if (change) {
-            const idx = Number(change.dataset.line);
-            if (!cart[idx]) return;
-            cart[idx].qty = Math.min(99, cart[idx].qty + Number(change.dataset.delta));
-            if (cart[idx].qty <= 0) cart.splice(idx, 1);
-        }
-        else if (remove) cart.splice(Number(remove.dataset.remove), 1); else return;
-
-        saveCart();
-        renderCart();
-
-    });
-
-    saveCart();
-    renderCart();
-    // Safe, narrowly scoped catalogue actions for the Piluin helper.
-
-    window.ANTIROS_SHOP_GUIDE = {
-
-        showCatalogue() {
-            reset();
-            scrollCatalog();
-        },
-
-        showJanuary: selectJanuary,
-
-        showCollection(theme) {
-            if (themes.includes(theme)) selectCollection(theme);
-        },
-
-        showCategory(id) {
-            if (catMap[id]) {
-                reset();
-                activeCategory = id;
-                refresh();
-                scrollCatalog();
-            }
-        },
-
-        search(query) {
-            reset();
-            state.query = String(query || '');
-            $('shopSearch').value = state.query;
-            refresh();
-            scrollCatalog();
-        },
-
-        showProduct: openProduct,
-
-        showCart() {
-            if (!$('shopCart').open) $('shopCart').showModal();
-        }
-
-    };
-
-    const params = new URLSearchParams(location.search);
-    if (['2027','2028'].includes(params.get('rok'))) {y.value=params.get('rok');y.dispatchEvent(new Event('change'));}
-    if (['jan','featured','later'].includes(params.get('vyber'))) {state.launch=params.get('vyber');$('launchFilter').value=state.launch;refresh();}
-    if (themes.includes(params.get('kolekce'))) {state.collection=params.get('kolekce');$('collectionFilter').value=state.collection;refresh();}
-    if (catMap[params.get('kategorie')]) {activeCategory=params.get('kategorie');refresh();}
-    const initialProduct = params.get('produkt');
-
-    if (initialProduct && productMap[initialProduct]) openProduct(initialProduct);
-    else if (location.hash === '#kosik') $('shopCart').showModal();
+    const params=new URLSearchParams(location.search);
+    if(['jan','featured','later'].includes(params.get('vyber')))setLaunch(params.get('vyber'));
+    if(themes.includes(params.get('kolekce')))setTheme(params.get('kolekce'));
+    if(Object.hasOwn(catMap,params.get('kategorie'))){activeCategory=params.get('kategorie');activeGroup=groupFor(activeCategory);}
+    if(params.get('ulozene')==='1'||location.hash==='#kosik')onlySaved=true;
+    syncCategories();refresh();
+    if(Object.hasOwn(productMap,params.get('produkt')))openProduct(params.get('produkt'));
 })();
