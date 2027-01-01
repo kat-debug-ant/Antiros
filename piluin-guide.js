@@ -155,7 +155,7 @@
             ['Katalog 2027',()=>go('eshop.html#rocni-katalog')],
             ['Pomoc s účtem',()=>go('podpora.html#faq')],
             ['Tip na dárek',()=>answer('Doporuč mi dárek')],
-            ['Otevřít košík',()=>action(guide.showCart)]
+            ['Encyklopedie Antirōsu',()=>go('encyklopedie.html')]
         ]);
 
     }
@@ -207,6 +207,17 @@
 
         message(raw, 'user');
 
+        if (/(kaeli|sae.?voryn|saman|shaman|magie|magic|spiritual|duchovn)/.test(q)) {
+            message('Kaeli je živá spojovací struktura Ayru. Další informace o duchovním světě najdeš v encyklopedii.');
+            buttons([['Encyklopedie Antirōsu',()=>go('encyklopedie.html')],['Kaeli a pouta',()=>go('encyklopedie.html#pouta')]]);return;
+        }
+        if (/(naqiri|chybis mi|i miss you)/.test(q)) {
+            message('Náqiri ka znamená Chybíš mi.');
+            buttons([['Slovník Nyvarë',()=>go('nyvare.html')]]);return;
+        }
+        if (/(discord|komunita|community|novink|news)/.test(q)) {
+            buttons([['Komunita na Discordu',()=>go('https://discord.gg/AHjjQeVTF')],['Novinky projektu',()=>go('projekt.html#novinky')]]);return;
+        }
         if (/(prihlas|heslo|registrac|ucet|login|password|account|sign in)/.test(q)) {
             message('S účtem ti pomůže stránka Můj účet nebo naše časté dotazy.');
             buttons([['Můj účet',()=>go('ucet.html')],['Časté dotazy (FAQ)',()=>go('podpora.html#faq')]]);

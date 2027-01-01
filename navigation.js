@@ -2,6 +2,10 @@
 (() => {
   "use strict";
   const records = [
+["Encyklopedie Antirōsu", "encyklopedie.html", "Kaeli magie šamanismus flóra historie kultura"],
+["Maqūri", "bestiar.html#maquri", "Fauna Bestiář"],["Qarümi", "bestiar.html#qarumi", "Fauna Bestiář"],["Leqavir", "bestiar.html#leqavir", "Fauna Bestiář"],["Zhaelmor", "bestiar.html#zhaelmor", "Fauna Bestiář"],["Smaragdový okřídlenec", "bestiar.html#smaragdovy-okridlenec", "Fauna Bestiář"],
+["Náqiri ka", "nyvare.html", "Chybíš mi Nyvarë I miss you"],
+
 ["Kariéra","projekt.html#kariera","Práce spolupráce"],["Novinky","projekt.html#novinky","Vývojový deník"],["Roadmapa","projekt.html#roadmapa","Plány"],["Podpora","podpora.html","FAQ Kontakt Nahlásit chybu"],["Právní informace","informace.html","Autorská práva Ochrana osobních údajů"],["Katalog 2027","eshop.html#rocni-katalog","Novinky produkty"],
   ["O autorce","autorka.html","Pseudonym, příběh, vize, sociální sítě"],
   [
@@ -364,7 +368,8 @@
   });
   mq.addEventListener('change',closeMobile);
   const cart = head.querySelector('[data-ant-cart]');
-  cart.addEventListener('click', e => {
+  if(cart) cart.hidden = true;
+  cart?.addEventListener('click', e => {
     const original = document.getElementById('openShopCart');
     if (original) { e.preventDefault(); closeMobile(); original.click(); }
   });
@@ -372,15 +377,17 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'ant-search';
   dialog.setAttribute('aria-labelledby','ant-search-title');
-  dialog.innerHTML = '<div class="ant-search__head"><h2 id="ant-search-title">Prozkoumej Antirōs</h2><button class="ant-search__close" type="button" aria-label="Zavřít vyhledávání">×</button></div><label for="ant-search-input">Hledej stránku, biom nebo kmen</label><input id="ant-search-input" type="search" autocomplete="off" placeholder="Např. Piluin, Şivrűa, Kaeli…"><p class="ant-search__status" aria-live="polite"></p><div class="ant-search__results"></div>';
+  dialog.innerHTML = '<div class="ant-search__head"><h2 id="ant-search-title">Prozkoumej Antirōs</h2><button class="ant-search__close" type="button" aria-label="Zavřít vyhledávání">×</button></div><label for="ant-search-input">Hledej stránku, tvora, biom, kmen nebo produkt</label><input id="ant-search-input" type="search" autocomplete="off" placeholder="Např. Piluin, Şivrűa, Kaeli…"><p class="ant-search__status" aria-live="polite"></p><div class="ant-search__results"></div>';
   document.body.append(dialog);
   const input = dialog.querySelector('input'), results = dialog.querySelector('.ant-search__results'), status = dialog.querySelector('.ant-search__status');
   const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').replace(/[’‘']/g,'');
   function render() {
     const q = normalize(input.value.trim());
     const words = q.split(/\s+/).filter(Boolean);
-    const matches = records.filter(r=>words.every(w=>normalize(window.AntI18n?.search(r) || r.join(' ')).includes(w)));
-    const shown = q ? matches : matches.slice(0,8);
+    const products = q ? (window.ANTIROS_SHOP?.products || []).map(p=>[p.name,'eshop.html?produkt='+encodeURIComponent(p.id),'Produkt · '+p.theme]) : [];
+    const matches = [...records,...products].filter(r=>words.every(w=>normalize(window.AntI18n?.search(r) || r.join(' ')).includes(w)));
+    if(q) matches.sort((a,b)=>Number(normalize(b[0]).startsWith(q))-Number(normalize(a[0]).startsWith(q)));
+    const shown = q ? matches.slice(0,80) : records.filter(r=>['index.html','atlas.html?v=22','biomy-index.html','ayru.html','bestiar.html','nyvare.html','encyklopedie.html','eshop.html'].includes(r[1])).slice(0,8);
     results.replaceChildren();
     status.textContent = q ? (matches.length ? matches.length+' nalezených stránek' : 'Nic jsme nenašli. Zkus jiné slovo.') : 'Oblíbené sekce';
     shown.forEach(([name,href,kind]) => {

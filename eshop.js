@@ -94,7 +94,7 @@
 
     const displayArt = (p, theme) => {
 
-        const cat = catMap[p.category], biome = biomeMap[theme], image = p.image || (biome?.image);
+        const cat = catMap[p.category], biome = biomeMap[theme], image = p.image || (biome?.image) || (/piluin/i.test(theme+' '+p.name) ? 'piluin-guide.webp' : null);
 
         let visual, isImage = false;
 
@@ -108,7 +108,7 @@
         else visual = '<span class="product-rune" aria-hidden="true">' + esc(cat.symbol) + '</span>';
 
         return '<div class="shop-product-art' + (isImage ? ' has-image' : '') + '" style="--art-color:' + cat.color + '44;--art-accent:' + cat.color + '">' + visual +
-            '<span class="art-stamp' + (p.january ? ' launch' : '') + '">' + (p.january ? 'PLÁN LEDEN 2027' : 'PŘIPRAVUJEME') + '</span><span class="art-caption">' + (isImage ? 'MOTIV BIOMU' : 'ILUSTRACE PRODUKTU') + '</span></div>';
+            '<span class="art-stamp' + (p.january ? ' launch' : '') + '">' + (p.january ? 'PLÁN LEDEN 2027' : 'PŘIPRAVUJEME') + '</span><span class="art-caption">' + (isImage ? 'ILUSTRACE MOTIVU' : 'ILUSTRACE PRODUKTU') + '</span></div>';
 
     };
 
@@ -291,7 +291,7 @@
 
         const vs = variants(p), selected = vs.includes(state.collection) ? state.collection : vs[0];
 
-        $('productDetail').innerHTML = '<div class="detail-layout"><div id="detailArt">' + displayArt(p, selected) + '</div><div class="detail-content"><p class="shop-product-category">' + esc(catMap[p.category].name) + '</p><h2 id="productDialogTitle">' + esc(p.name) + '</h2><p>' + esc(p.description) + '</p><span class="detail-price">' + esc(money(p)) + '</span><p class="detail-notice">Orientační plánovaná cena · Nedostupné k objednání</p><form class="detail-form" id="detailForm"><label for="detailVariant" class="field-label">Motiv / kolekce</label><select class="field" id="detailVariant">' + buildOptions(vs, selected) + '</select><label class="field-label" for="detailQty">Počet (pouze ukázka)</label><div class="detail-quantity"><input class="field" id="detailQty" type="number" min="1" max="99" step="1" value="1" required></div><button class="btn" type="submit">Přidat do ukázkového košíku</button></form><p class="detail-notice">Žádná objednávka se nevytváří. </p></div></div>';
+        $('productDetail').innerHTML = '<div class="detail-layout"><div id="detailArt">' + displayArt(p, selected) + '</div><div class="detail-content"><p class="shop-product-category">' + esc(catMap[p.category].name) + '</p><h2 id="productDialogTitle">' + esc(p.name) + '</h2><p>' + esc(p.description) + '</p><span class="detail-price">' + esc(money(p)) + '</span><p class="detail-notice">Orientační plánovaná cena · Nedostupné k objednání</p><form class="detail-form" id="detailForm"><label for="detailVariant" class="field-label">Motiv / kolekce</label><select class="field" id="detailVariant">' + buildOptions(vs, selected) + '</select><label class="field-label" for="detailQty">Počet (pouze ukázka)</label><div class="detail-quantity"><input class="field" id="detailQty" type="number" min="1" max="99" step="1" value="1" required></div><button class="btn" type="submit">Přidat do ukázkového košíku</button></form><p class="detail-notice">Žádná objednávka se nevytváří. </p><button class="btn" type="button" id="ant-interest">Uložit zájem</button><p class="detail-notice" id="ant-interest-status">Zájem se ukládá jen v tomto prohlížeči. Neodesílá se autorce.</p></div></div>';
 
         $('detailVariant').addEventListener('change', e => $('detailArt').innerHTML = displayArt(p, e.target.value));
 
@@ -301,6 +301,12 @@
             $('productDialog').close();
         });
 
+        const interestKey = 'ant-shop-interest-v1';
+        const interest = $('ant-interest');
+        const getInterest = () => {try {const value=JSON.parse(localStorage.getItem(interestKey)||'[]');return Array.isArray(value)?value:[]} catch(_) {return []}};
+        const updateInterest = () => {const saved=getInterest().includes(id);interest.textContent=saved?'Odebrat zájem':'Uložit zájem';interest.setAttribute('aria-pressed',String(saved));};
+        interest.addEventListener('click',()=>{try {const ids=getInterest();localStorage.setItem(interestKey,JSON.stringify(ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]));updateInterest();}catch(_){$('ant-interest-status').textContent='Uložení se nezdařilo.';}});
+        updateInterest();
         $('productDialog').showModal();
 
     }

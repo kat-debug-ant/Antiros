@@ -1,0 +1,23 @@
+/* Shared accessible additions; do not alter the original nebula or solar-system styling. */
+[data-ant-cart][hidden]{display:none!important}
+.ant-breadcrumb,.ant-recent{width:min(1120px,calc(100% - 32px));margin:1rem auto;color:#b8c5c8;font-size:.86rem}
+.ant-breadcrumb a,.ant-recent a{color:#e0c58c}
+.ant-recent{padding:1rem;border:1px solid #bca46a40;border-radius:12px}
+.ant-recent a,.ant-recent button{display:inline-block;margin:.5rem .85rem .25rem 0}
+.ant-archive-preview{margin:1rem 0 0}.ant-archive-preview summary,.ant-practice summary,.ant-recent summary{cursor:pointer;color:#e0c58c;padding:.6rem 0;font-weight:600}
+.ant-orbit-hint{text-align:center;color:#cad3d9;font-size:.85rem;margin:.5rem 0}
+.ant-discover-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.ant-discover-card{display:flex;flex-direction:column;gap:.45rem;color:inherit;text-decoration:none;padding:1.35rem;border:1px solid #c1a56b44;border-radius:14px;background:#0b1723bb}
+.ant-discover-card strong{color:#e9cf95;font-size:1.1rem}.ant-discover-card:hover{border-color:#e0c58c}
+.ant-creature-image{display:block;max-width:180px;width:100%;margin:1rem auto 0;border-radius:10px}
+.ant-profile-extra{margin:1.4rem 0;padding:1.25rem;border:1px solid #c1a56b55;border-radius:14px;background:#101b28}
+.ant-profile-extra label{display:block;margin:.7rem 0 .35rem}
+.ant-profile-extra textarea,.ant-profile-extra input,.ant-profile-extra select{display:block;max-width:100%;width:100%;padding:.65rem;background:#08121c;color:#eee;border:1px solid #ad9c6877;border-radius:6px;font:inherit}
+.ant-profile-extra button{margin:.65rem .5rem .25rem 0}
+.ant-pet-preview{width:125px;border-radius:50%;box-shadow:0 0 24px #48d8c566;margin:1.5rem auto;overflow:hidden}
+.ant-pet-preview img{width:100%;display:block}
+.ant-pet-preview[data-glow=gold]{box-shadow:0 0 30px #fbc66caa}.ant-pet-preview[data-glow=violet]{box-shadow:0 0 30px #bc83f8aa}
+#map.ant-night-map image{filter:brightness(.46) saturate(.8) hue-rotate(10deg)}
+#ant-map-night[aria-pressed=true]{border-color:#e4c588;color:#e4c588}
+:where(.ant-discover-card,.ant-recent a,.ant-archive-preview summary,.ant-profile-extra button):focus-visible{outline:2px solid #f0d7a2;outline-offset:4px}
+@media(max-width:700px){.ant-breadcrumb,.ant-recent{width:calc(100% - 24px)}.ant-discover-grid{grid-template-columns:1fr}.ant-profile-extra{padding:.9rem}.toolbar{flex-wrap:wrap}.layout>.mapbox{order:-1}.layout:has(>.mapbox){display:flex;flex-direction:column}.layout>.mapbox{min-width:0}.layout>.panel{min-width:0}.toolbar button{min-height:44px}.ant-archive-preview summary{min-height:44px}.ant-discover-card{padding:1rem}.ant-orbit-hint{margin:.4rem 0}}
