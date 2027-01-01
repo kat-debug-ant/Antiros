@@ -8,7 +8,7 @@
         <title>ANTIRŌS | Svět pod dvěma slunci</title>
         <link href="home-main.css?v=4" rel="stylesheet"/>
         <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-        <link href="home-v3.css?v=6" rel="stylesheet"/>
+        <link href="home-v3.css?v=7" rel="stylesheet"/>
     <link rel="stylesheet" href="navigation.css?v=author1">
 <script defer src="language.js?v=2027a"></script>
 <script defer src="navigation.js?v=2027a"></script>
@@ -42,7 +42,7 @@
   <div class="actions"><a class="btn btn-primary" href="atlas.html">Prozkoumat mapu</a><a class="btn btn-outline" href="kmenovy-test.html">Najít svůj kmen</a></div>
   <p class="landing-facts">12 biomů · 36 kmenů · 2 slunce</p>
   </div>
-  <div class="orbit-side landing-orbit"><iframe src="tharkael-animace.html" title="Soustava Thar’kael" width="100%" height="750"></iframe><p class="ant-orbit-hint">Vyber planetu v soustavě a prozkoumej ji.</p></div>
+  <div class="orbit-side landing-orbit"><iframe data-src="tharkael-animace.html" title="Soustava Thar’kael" width="100%" height="750"></iframe><div id="ant-native-orbit" hidden></div><p class="ant-orbit-hint">Vyber planetu v soustavě a prozkoumej ji.</p></div>
   </div></section>
   <section class="landing-hub container" aria-label="Kde začít"><h2>Kde začít</h2><div class="landing-grid"><a class="landing-card" href="biomy-index.html"><img src="sivrua.webp" alt="" loading="lazy"><div><strong>Svět a příroda</strong><span>Prozkoumej všech 12 biomů.</span></div></a><a class="landing-card" href="kmeny-index.html"><img src="muruven.webp" alt="" loading="lazy"><div><strong>Ayru a jejich kmeny</strong><span>Poznej obyvatele planety.</span></div></a><a class="landing-card" href="bestiar.html"><img src="piluin-guide.webp" alt="" loading="lazy"><div><strong>Bestiář</strong><span>Objev zvířata a tvory.</span></div></a><a class="landing-card" href="nyvare.html"><img src="velrahn.webp" alt="" loading="lazy"><div><strong>Jazyk Nyvarë</strong><span>Nauč se nová slova.</span></div></a><a class="landing-card" href="eshop.html"><img src="piluin-guide.webp" alt="" loading="lazy"><div><strong>Katalog 2027</strong><span>Prohlédni si připravované produkty.</span></div></a><a class="landing-card" href="autorka.html"><img src="author-avatar.webp" alt="" loading="lazy"><div><strong>O autorce</strong><span>Poznej Kiru a její vizi.</span></div></a></div></section><section class="landing-news container"><div><h2>Novinky Antirōsu</h2><p>Nové zápatí, dvojjazyčný web a plán kolekcí na rok 2027.</p></div><a href="projekt.html#novinky">Přečíst novinky</a></section>
 
@@ -146,7 +146,23 @@
 <script defer="" src="home-main.js?v=25"></script>
         
     
-<script src="ant-background-v2.js?v=6" defer></script>
+<script src="ant-background-v2.js?v=7" defer></script>
 <script defer src="eshop-data.js?v=wide1"></script><script defer src="piluin-guide.js?v=2027a"></script>
-</body>
+<script>
+(() => {
+ const media=matchMedia('(max-width: 1024px), (pointer: coarse)');
+ const orbit=document.querySelector('.landing-orbit'), frame=orbit.querySelector('iframe');
+ let loaded=false;
+ function setup(){
+   if(!media.matches){if(!frame.getAttribute('src')) frame.src=frame.dataset.src;return;}
+   if(loaded)return;
+   loaded=true;
+   const script=document.createElement('script');script.src='ant-mobile-orbit.js?v=1';
+   const fallback=()=>{loaded=false;if(!frame.getAttribute('src'))frame.src=frame.dataset.src;};
+   script.onerror=fallback;script.onload=()=>{if(!orbit.classList.contains('ant-native-ready'))fallback();};
+   document.head.append(script);
+ }
+ media.addEventListener('change',setup);setup();
+})();
+</script></body>
 </html>

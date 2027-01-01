@@ -186,3 +186,33 @@
 @media(max-width:700px){.landing-hero{padding:85px 0 25px}.landing-copy{padding:16px}.landing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.landing-card img{height:100px}.landing-card div{padding:12px}.landing-card strong{font-size:1rem}}
 @media(max-width:340px){.landing-grid{grid-template-columns:1fr}}
 
+
+/* Touch/mobile: one continuous sky, native interactive orbit, no framed scroll area. */
+#ant-native-orbit {display:none}
+@media (max-width:1024px), (pointer:coarse) {
+ .landing-hero {isolation:auto;overflow:visible}
+ .landing-hero::before {display:none!important}
+ .landing-copy {background:transparent!important}
+ .landing-orbit {touch-action:pan-y pinch-zoom; display:block}
+ .landing-orbit.ant-native-ready iframe {display:none!important}
+ .landing-orbit.ant-native-ready #ant-native-orbit {display:block}
+ #ant-native-orbit {width:100%;height:clamp(350px,83vw,600px);position:relative;touch-action:pan-y pinch-zoom;overflow:hidden}
+ #ant-native-orbit #layout {position:relative;width:100%;height:100%;display:flex;align-items:center}
+ #ant-native-orbit .scene {width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+ #ant-native-orbit svg {width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom}
+ #ant-native-orbit .orbit {fill:none;stroke:#d0c2e6;stroke-opacity:.21;stroke-width:1}
+ #ant-native-orbit .orbit.home {stroke:#75dcca;stroke-opacity:.52;stroke-width:1.4}
+ #ant-native-orbit .planet {cursor:pointer;outline:none}
+ #ant-native-orbit .halo {fill:none;stroke:#e8d4b3;stroke-width:1.6;opacity:0}
+ #ant-native-orbit .planet:is(:hover,:focus,.active) .halo {opacity:1}
+ #ant-native-orbit .planet text {font:19px system-ui;fill:#f0e6ce;paint-order:stroke;stroke:#0a1220;stroke-width:4;stroke-linejoin:round;pointer-events:none;opacity:0}
+ #ant-native-orbit .planet:is(:hover,:focus,.active) text {opacity:1}
+ #ant-native-orbit .detail {position:absolute;z-index:2;right:4px;top:50%;transform:translateY(-50%);width:72%;max-width:280px;max-height:calc(100% - 16px);overflow:auto;padding:13px 12px;border:1px solid #c9aa7355;border-radius:12px;background:#111b2bef;visibility:hidden;opacity:0;color:#eee8f7;text-align:left;overscroll-behavior:contain}
+ #ant-native-orbit .open .detail {visibility:visible;opacity:1}
+ #ant-native-orbit .detail img {display:block;width:min(65%,105px);aspect-ratio:1;object-fit:contain;margin:8px auto 15px}
+ #ant-native-orbit .detail img.ringed {width:min(100%,180px)}
+ #ant-native-orbit .detail h2 {font:normal clamp(21px,4.5vw,32px) Georgia,serif;color:#e9cd95;margin:8px 0 12px;overflow-wrap:anywhere}
+ #ant-native-orbit #kind {color:#a9d5cb;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+ #ant-native-orbit ul {padding-left:17px;margin:10px 0 14px;line-height:1.65;font-size:13px}
+ #ant-native-orbit #close {display:block;margin-left:auto;min-width:44px;min-height:44px;font:21px system-ui;color:#e9cd95;border:1px solid #d5bc8555;border-radius:6px;background:transparent}
+}
